@@ -121,14 +121,8 @@ def update_events(data_dir: Path, state: State, archive: Archive, notifier, dry_
     if not isinstance(notifier, DiscordNotifier):
         return True
 
-    # 記事キー → このサーバーのフォーラム投稿ID（イベントの「場所」のリンク先）
-    thread_ids = {
-        key: rec["threads"][notifier.channel_id]
-        for key, rec in state.articles.items()
-        if notifier.channel_id in rec.get("threads", {})
-    }
     store = EventStore(data_dir / "discord_events.json")
-    r = sync_scheduled_events(notifier, events, store, thread_ids, now)
+    r = sync_scheduled_events(notifier, events, store, now)
     store.save()
     if r.skipped_reason:
         # 権限が無いサーバーではスキップするだけ（通知の失敗とは扱わない）

@@ -3,10 +3,10 @@
 サーバーごとに、どの記事をどのサーバーイベントにしたかを data/discord_events.json に記録し、
 巡回のたびに一覧と突き合わせて 作成 / 更新 / 終了・削除 を行う。
 
-- 種類は「外部イベント」（entity_type=3）。場所の欄にフォーラム投稿へのリンク
-  （投稿が無ければ公式サイトの記事）を入れる。開始・終了日時、説明（要点）、カバー画像を設定する。
+- 種類は「外部イベント」（entity_type=3）。場所は「エリン」で統一し、説明の「詳細」に公式サイトの記事
+  へのリンクを入れる。開始・終了日時、説明（要点）、カバー画像を設定する。
 - Bot に「イベントの作成」または「イベントの管理」権限が無いサーバーでは、エラーにせずスキップする。
-- 管理者が Discord 上で手動で消したイベントは、内容が変わらない限り作り直さない。
+- モデレーターが Discord 上で削除・終了・中止したイベントは、内容が変わらない限り作り直さない。
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ log = logging.getLogger(__name__)
 
 NAME_MAX = 100
 DESCRIPTION_MAX = 1000
-LOCATION_MAX = 100
+LOCATION = "エリン"  # 場所の欄はゲーム内の世界名で統一する（リンクは説明欄の「詳細」に入れる）
 # 開始日時は未来でないと作成できないため、開催中のものは「今から少し後」で作る
 START_MARGIN = timedelta(minutes=3)
 
@@ -69,10 +69,8 @@ def sync_scheduled_events(
     notifier: DiscordNotifier,
     events: list[ActiveEvent],
     store: EventStore,
-    thread_ids: dict[str, str],
     now: datetime,
 ) -> SyncResult:
-    """thread_ids: 記事キー → このサーバーのフォーラム投稿ID。"""
     result = SyncResult()
     guild_id = notifier.guild_id
     try:
@@ -86,15 +84,15 @@ def sync_scheduled_events(
 
     for ev in events:
         rec = records.get(ev.key)
-        payload = _payload(ev, guild_id, thread_ids.get(ev.key))
+        payload = _payload(ev)
         content_hash = _hash(payload, ev.image_url)
         try:
             if rec and rec.get("removed"):
                 if rec.get("hash") == content_hash:
-                    continue  # 管理者が消したもの。内容が変わらない限り作り直さない
+                    continue  # 管理者が消した・終了させたもの。内容が変わらない限り作り直さない
                 rec = None
-            if rec and rec["id"] not in existing:
-                # Discord 上から消えている（管理者が削除した）
+            if rec and (rec["id"] not in existing or existing[rec["id"]]["status"] in (STATUS_COMPLETED, STATUS_CANCELED)):
+                # Discord 上で削除・終了・中止された（モデレーターの操作。Bot が終了させるのは一覧から消えた後だけ）
                 records[ev.key] = {"id": rec["id"], "hash": rec["hash"], "removed": True}
                 continue
             if rec is None:
@@ -150,6 +148,8 @@ def sync_scheduled_events(
                 )
             elif status == STATUS_SCHEDULED:
                 notifier.request("DELETE", f"/guilds/{guild_id}/scheduled-events/{rec['id']}")
+            else:
+                continue  # 既に終了・中止されている
             result.ended += 1
         except DiscordError as e:
             log.warning("サーバーイベントの終了に失敗: %s: %s", key, e)
@@ -158,15 +158,14 @@ def sync_scheduled_events(
 
 
 # --------------------------------------------------------------------------
-def _payload(ev: ActiveEvent, guild_id: str, thread_id: str | None) -> dict:
-    link = f"https://discord.com/channels/{guild_id}/{thread_id}" if thread_id else ev.url
+def _payload(ev: ActiveEvent) -> dict:
     label = CATEGORY_LABELS.get(ev.category, ev.category)
-    description = f"【{label}】\n{ev.summary or ev.title}\n\n詳細: {link}"
+    description = f"【{label}】\n{ev.summary or ev.title}\n\n詳細: {ev.url}"
     return {
         "name": _truncate(ev.title, NAME_MAX),
         "privacy_level": 2,  # GUILD_ONLY
         "entity_type": 3,  # EXTERNAL
-        "entity_metadata": {"location": _truncate(link, LOCATION_MAX)},
+        "entity_metadata": {"location": LOCATION},
         "scheduled_start_time": ev.start,
         "scheduled_end_time": ev.end,
         "description": _truncate(description, DESCRIPTION_MAX),
