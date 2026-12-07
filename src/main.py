@@ -75,6 +75,12 @@ def analyze_changes(changes: list[Change], analyzer) -> None:
         d = ch.detail
         if d is None:  # knownissues は対象外
             continue
+        word = analyzer_mod.excluded_keyword(d.title, d.body_text)
+        if word:
+            # 注意喚起・規約系はルールで確実に外す（LLM に送らないので料金もかからない）
+            log.info("要約の対象外（語句「%s」を含む）: %s %s", word, ch.state_key, d.title)
+            ch.snapshot.analysis = analyzer_mod.skipped_result(f"keyword:{word}")
+            continue
         try:
             ch.snapshot.analysis = analyzer.analyze(d.title, d.category, d.tag, d.published_at, d.body_text)
         except Exception as e:

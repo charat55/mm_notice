@@ -27,6 +27,12 @@ from pydantic import BaseModel, Field
 log = logging.getLogger(__name__)
 
 DEFAULT_MODEL = "gpt-5.4-mini"
+
+# タイトルか本文にこの語句を含む記事は、LLM に送らず要約対象外にする（ルールによる除外）。
+# 注意喚起・規約系の記事を確実に外すため。LLM 側の actionable 判定と併用する。
+# 「禁止」は 2026-12-07 時点の全67記事のうち、注意喚起の記事1件の本文にしか出てこない。
+# ただし、シリアルコード配布などの記事で「譲渡・転売は禁止」と書かれると、その記事の要約も外れる点に注意。
+EXCLUDE_KEYWORDS: tuple[str, ...] = ("禁止",)
 MAX_INPUT_CHARS = 15000  # これを超える本文は末尾を切る（大型アップデート記事など）
 PROMPT_VERSION = 1  # プロンプトを変えたら上げる（保存済みの解析結果を作り直す目安）
 
@@ -117,6 +123,24 @@ def _normalize(value):
     if isinstance(value, dict):
         return {k: _normalize(v) for k, v in value.items()}
     return value
+
+
+def excluded_keyword(title: str, body_text: str) -> str | None:
+    """除外語句を含んでいれば、その語句を返す。"""
+    for word in EXCLUDE_KEYWORDS:
+        if word in title or word in body_text:
+            return word
+    return None
+
+
+def skipped_result(reason: str) -> dict:
+    """ルールで除外したときの記録（.analysis.json に残し、表示はしない）。"""
+    return {
+        "model": None,
+        "prompt_version": PROMPT_VERSION,
+        "skipped_reason": reason,
+        "result": {"actionable": False, "summary": "", "period_start": None, "period_end": None, "actions": [], "cautions": []},
+    }
 
 
 def from_env() -> Analyzer | None:
