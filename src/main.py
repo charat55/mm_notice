@@ -19,6 +19,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from . import analyzer as analyzer_mod
 from .archive import Archive
 from .notifier import DiscordNotifier
 from .scraper import SiteClient
@@ -44,6 +45,11 @@ class ConsoleNotifier:
         print(f"  {change.url}  (v{change.snapshot.version:03d})")
         if change.previous_title and change.previous_title != change.title:
             print(f"  変更前: {change.previous_title}")
+        analysis = change.snapshot.analysis
+        if analysis:
+            text = analyzer_mod.format_extraction(analysis["result"])
+            body = text or f"（行動できる情報なし）{analysis['result']['summary']}"
+            print("  📌 " + body.replace("\n", "\n     "))
         if change.snapshot.diff:
             diff_lines = change.snapshot.diff.splitlines()
             for line in diff_lines[:30]:
@@ -63,7 +69,19 @@ def make_notifier(console: bool, dry_run: bool):
     return DiscordNotifier(token, channel_id)
 
 
-def run(data_dir: Path, dry_run: bool, console: bool = False) -> int:
+def analyze_changes(changes: list[Change], analyzer) -> None:
+    """記事の変化に LLM の抽出結果を付ける。失敗しても通知は続ける（抽出なしで送る）。"""
+    for ch in changes:
+        d = ch.detail
+        if d is None:  # knownissues は対象外
+            continue
+        try:
+            ch.snapshot.analysis = analyzer.analyze(d.title, d.category, d.tag, d.published_at, d.body_text)
+        except Exception as e:
+            log.warning("LLM 抽出に失敗（抽出なしで通知します）: %s: %s", ch.state_key, e)
+
+
+def run(data_dir: Path, dry_run: bool, console: bool = False, analyze: bool = True) -> int:
     state = State.load(data_dir / "notified.json")
     archive = Archive(data_dir / "archive")
     # 通知先の設定ミスは巡回前に気付けるよう、先に接続確認する
@@ -71,6 +89,10 @@ def run(data_dir: Path, dry_run: bool, console: bool = False) -> int:
     try:
         with SiteClient() as client:
             result = collect(client, state, archive)
+        # dry-run では API 料金がかからないよう抽出しない
+        analyzer = analyzer_mod.from_env() if (analyze and not dry_run) else None
+        if analyzer is not None and result.changes:
+            analyze_changes(result.changes, analyzer)
         return _deliver(state, archive, notifier, result, dry_run)
     finally:
         notifier.close()
@@ -125,6 +147,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="表示のみで data/ に書き込まない")
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--console", action="store_true", help="Discord に送らず標準出力に表示（状態は保存する）")
+    parser.add_argument("--no-analyze", action="store_true", help="LLM による抽出を行わない")
     args = parser.parse_args(argv)
     load_dotenv()  # ローカルでは .env、GitHub Actions では環境変数（Secrets）から読む
 
@@ -133,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)  # リクエスト毎のログは抑える
-    return run(args.data_dir, args.dry_run, args.console)
+    return run(args.data_dir, args.dry_run, args.console, analyze=not args.no_analyze)
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ import time
 
 import httpx
 
+from .analyzer import format_extraction
 from .tracker import Change
 
 log = logging.getLogger(__name__)
@@ -50,7 +51,16 @@ EMBED_DESC_MAX = 4096
 DESC_CHUNK = 3800  # 余裕を持たせて分割
 GALLERY_MAX = 4  # 同じ url を持つ埋め込みは最大4枚まで画像ギャラリーになる
 EMBEDS_PER_MESSAGE = 10
+# ドキュメント上は「埋め込みの合計6000字」だが、実測では UTF-8 のバイト数でも制限がかかり、
+# 1メッセージ約10,140バイト（日本語で約3,380字）を超えると 413 になる（2026-12-07 に実測）。
+# 文字数とバイト数の両方で予算を管理する。
+MESSAGE_BYTES = 9000  # 1メッセージ内の埋め込みの合計バイト数（余裕を持たせた値）
+DESC_BYTES = 8000  # 続きのメッセージの本文1チャンクのバイト数
 DIFF_EXCERPT_MAX = 3500
+DIFF_EXCERPT_BYTES = 4500
+SUMMARY_MAX = 1200  # 要点（AI抽出）の最大文字数
+SUMMARY_BYTES = 3000
+ISSUE_ANSWER_BYTES = 6000
 
 
 class DiscordError(RuntimeError):
@@ -109,7 +119,8 @@ class DiscordNotifier:
         """記事全体を投稿する。update_header=True なら更新の旨と差分も付ける。"""
         messages = self._full_messages(change)
         if update_header:
-            messages.insert(0, self._update_payload(change))
+            # 全文側に要点が載るので、差分側には付けない
+            messages.insert(0, self._update_payload(change, with_summary=False))
 
         if not self.is_forum:
             for m in messages:
@@ -141,13 +152,13 @@ class DiscordNotifier:
         d = change.detail
         assert d is not None
         color = COLORS.get(change.category)
-        chunks = _split_text(d.body_text, DESC_CHUNK) or [""]
+        summary = self._summary_embed(change)
         images = d.image_urls
 
         first = {
             "title": _truncate(d.title or change.title, EMBED_TITLE_MAX),
             "url": d.url,
-            "description": chunks[0],
+            "description": "",
             "color": color,
             "footer": {"text": f"{TAG_NAMES.get(change.category, change.category)} / {d.tag}"},
         }
@@ -157,7 +168,13 @@ class DiscordNotifier:
             first["image"] = {"url": images[0]}
         # 2〜4枚目は同じ url の埋め込みにしてギャラリー表示にする
         gallery = [{"url": d.url, "image": {"url": u}} for u in images[1:GALLERY_MAX]]
-        messages = [_payload(embeds=[first, *gallery])]
+        first_embeds = [*([summary] if summary else []), first, *gallery]
+
+        # 要点・タイトル・画像URLなどと同じメッセージに入るので、その残りを本文の1通目に使う
+        first_bytes = MESSAGE_BYTES - _embeds_bytes(first_embeds) - 100
+        chunks = _split_text(d.body_text, DESC_CHUNK, DESC_BYTES, first_max_bytes=first_bytes) or [""]
+        first["description"] = chunks[0]
+        messages = [_payload(embeds=first_embeds)]
 
         for chunk in chunks[1:]:
             messages.append(_payload(embeds=[{"description": chunk, "color": color}]))
@@ -177,7 +194,7 @@ class DiscordNotifier:
                 {
                     "title": _truncate(i.report, EMBED_TITLE_MAX),
                     "url": i.url,
-                    "description": _truncate(i.answer, EMBED_DESC_MAX),
+                    "description": _truncate(i.answer, EMBED_DESC_MAX, ISSUE_ANSWER_BYTES),
                     "color": COLORS["knownissues"],
                     "fields": [
                         {"name": "ステータス", "value": i.status or "-", "inline": True},
@@ -189,7 +206,7 @@ class DiscordNotifier:
             ]
         )
 
-    def _update_payload(self, change: Change) -> dict:
+    def _update_payload(self, change: Change, with_summary: bool = True) -> dict:
         lines = [f"🔄 **内容が更新されました**（v{change.snapshot.version:03d}）"]
         if change.previous_title and change.previous_title != change.title:
             label = "変更前の状態" if change.issue is not None else "変更前のタイトル"
@@ -207,7 +224,21 @@ class DiscordNotifier:
                 {"name": "ステータス", "value": change.issue.status or "-", "inline": True},
                 {"name": "最終更新", "value": change.issue.updated or "-", "inline": True},
             ]
-        return _payload(content="\n".join(lines), embeds=[embed])
+        summary = self._summary_embed(change) if with_summary else None
+        return _payload(content="\n".join(lines), embeds=[embed, *([summary] if summary else [])])
+
+    def _summary_embed(self, change: Change) -> dict | None:
+        """LLM の抽出結果の埋め込み。抽出が無い・行動できる情報が無いなら None。"""
+        analysis = change.snapshot.analysis
+        text = format_extraction(analysis["result"]) if analysis else None
+        if not text:
+            return None
+        return {
+            "title": "📌 要点（AI抽出）",
+            "description": _truncate(text, SUMMARY_MAX, SUMMARY_BYTES),
+            "color": COLORS.get(change.category),
+            "footer": {"text": "AIによる自動抽出です。正確な内容は本文をご確認ください"},
+        }
 
     # ---- HTTP -------------------------------------------------------------
     def _send_message(self, channel_id: str, payload: dict) -> dict:
@@ -256,24 +287,69 @@ def _payload(*, content: str | None = None, embeds: list[dict] | None = None) ->
     return p
 
 
-def _truncate(s: str, limit: int) -> str:
-    return s if len(s) <= limit else s[: limit - 1] + "…"
+def _bytes(s: str) -> int:
+    return len(s.encode("utf-8"))
 
 
-def _split_text(text: str, limit: int) -> list[str]:
-    """段落（空行）→ 行 → 文字数の順で区切り、各チャンクを limit 字以内にする。"""
+def _embeds_bytes(embeds: list[dict]) -> int:
+    """埋め込み内の文字列（タイトル・本文・フッター・URL など）の合計バイト数（安全側に多めに数える）。"""
+
+    def walk(v) -> int:
+        if isinstance(v, str):
+            return _bytes(v)
+        if isinstance(v, dict):
+            return sum(walk(x) for x in v.values())
+        if isinstance(v, list):
+            return sum(walk(x) for x in v)
+        return 0
+
+    return walk(embeds)
+
+
+def _fits(s: str, max_chars: int, max_bytes: int | None) -> bool:
+    return len(s) <= max_chars and (max_bytes is None or _bytes(s) <= max_bytes)
+
+
+def _truncate(s: str, limit: int, max_bytes: int | None = None) -> str:
+    """文字数（とバイト数）の上限に収まるよう末尾を「…」にして切る。"""
+    if _fits(s, limit, max_bytes):
+        return s
+    cut = min(len(s), limit - 1)
+    while cut > 0 and not _fits(s[:cut] + "…", limit, max_bytes):
+        cut -= max(1, cut // 20)
+    return s[:cut] + "…"
+
+
+def _split_text(text: str, max_chars: int, max_bytes: int, first_max_bytes: int | None = None) -> list[str]:
+    """段落（空行）→ 行 → 文字の順で区切り、各チャンクを文字数・バイト数の上限内にする（1つ目だけ first_max_bytes）。"""
     chunks: list[str] = []
     buf = ""
+
+    def fits(s: str) -> bool:
+        limit_b = first_max_bytes if (first_max_bytes is not None and not chunks) else max_bytes
+        return _fits(s.strip(), max_chars, limit_b)
+
+    def largest_prefix(s: str) -> int:
+        """上限に収まる最長の先頭部分の長さ（できれば改行の位置で切る）。"""
+        lo, hi = 1, len(s)
+        while lo < hi:  # 収まる最大の文字数を二分探索
+            mid = (lo + hi + 1) // 2
+            if fits(s[:mid]):
+                lo = mid
+            else:
+                hi = mid - 1
+        nl = s.rfind("\n", 0, lo)
+        return nl if nl > lo // 2 else lo
+
     for para in re.split(r"(\n\n)", text):
-        if len(buf) + len(para) <= limit:
+        if fits(buf + para):
             buf += para
             continue
         if buf.strip():
             chunks.append(buf.strip())
         buf = ""
-        while len(para) > limit:  # 1段落が長すぎる場合は行単位、それでもだめなら強制分割
-            cut = para.rfind("\n", 0, limit)
-            cut = cut if cut > 0 else limit
+        while not fits(para):  # 1段落が長すぎる場合は行単位、それでもだめなら文字単位で切る
+            cut = largest_prefix(para)
             chunks.append(para[:cut].strip())
             para = para[cut:]
         buf = para
@@ -291,7 +367,7 @@ def _diff_excerpt(diff: str) -> str:
         if line.startswith(("+", "-")) and line[1:].strip():
             out.append(line.replace("```", "'''"))
     text = "\n".join(out)
-    if len(text) > DIFF_EXCERPT_MAX:
-        text = text[:DIFF_EXCERPT_MAX].rsplit("\n", 1)[0] + "\n…（以下省略）"
+    if not _fits(text, DIFF_EXCERPT_MAX, DIFF_EXCERPT_BYTES):
+        text = _truncate(text, DIFF_EXCERPT_MAX - 20, DIFF_EXCERPT_BYTES - 60).rsplit("\n", 1)[0] + "\n…（以下省略）"
     return text
 

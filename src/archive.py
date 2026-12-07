@@ -5,6 +5,7 @@
     {category}/{article_id}/v001_20261207-0915.html  … 元の本文HTML（LLMの再解析や表示崩れの確認用）
     {category}/{article_id}/v002_20261208-1030.md / .html
     {category}/{article_id}/v002_20261208-1030.diff  … v001 → v002 の差分（unified diff）
+    {category}/{article_id}/v002_20261208-1030.analysis.json … LLM の抽出結果（通知した版のみ）
     knownissues/{key}/v001_....md                    … 不具合対応状況も同じ形（HTML無し）
 
 使い方は二段階: prepare_*() で版番号と差分を計算し（ファイルは書かない）、
@@ -15,6 +16,7 @@
 from __future__ import annotations
 
 import difflib
+import json
 import re
 from dataclasses import dataclass
 from datetime import datetime
@@ -35,6 +37,7 @@ class Snapshot:
     html: str | None
     diff: str | None  # 前の版との差分。初版、または内容が同じなら None
     unchanged: bool = False  # 最新版と内容が同じ（新しい版を作らない）
+    analysis: dict | None = None  # LLM の抽出結果（保存時に .analysis.json として書く）
 
 
 class Archive:
@@ -59,6 +62,11 @@ class Archive:
             _write(snap.directory / f"{snap.stem}.html", snap.html)
         if snap.diff:
             _write(snap.directory / f"{snap.stem}.diff", snap.diff)
+        if snap.analysis is not None:
+            _write(
+                snap.directory / f"{snap.stem}.analysis.json",
+                json.dumps(snap.analysis, ensure_ascii=False, indent=2),
+            )
 
     # ---- 内部 -------------------------------------------------------------
     def _prepare(self, directory: Path, md: str, html: str | None, fetched_at: str) -> Snapshot:
