@@ -160,7 +160,10 @@ def sync_scheduled_events(
 # --------------------------------------------------------------------------
 def _payload(ev: ActiveEvent) -> dict:
     label = CATEGORY_LABELS.get(ev.category, ev.category)
-    description = f"【{label}】\n{ev.summary or ev.title}\n\n詳細: {ev.url}"
+    head, tail = f"【{label}】\n", f"\n\n詳細: {ev.url}"
+    # 上限を超えるときは要点の方を切り詰め、末尾のリンクは必ず残す
+    body = _fit_lines(ev.summary or ev.title, DESCRIPTION_MAX - len(head) - len(tail))
+    description = head + body + tail
     return {
         "name": _truncate(ev.title, NAME_MAX),
         "privacy_level": 2,  # GUILD_ONLY
@@ -168,7 +171,7 @@ def _payload(ev: ActiveEvent) -> dict:
         "entity_metadata": {"location": LOCATION},
         "scheduled_start_time": ev.start,
         "scheduled_end_time": ev.end,
-        "description": _truncate(description, DESCRIPTION_MAX),
+        "description": description,
     }
 
 
@@ -207,6 +210,15 @@ def _image_data_uri(url: str | None) -> str | None:
     if not mime.startswith("image/"):
         return None
     return f"data:{mime};base64,{base64.b64encode(res.content).decode('ascii')}"
+
+
+def _fit_lines(s: str, limit: int) -> str:
+    """limit 字に収まるよう、行の区切りで切って「…」を付ける（1行目から長すぎるときは途中で切る）。"""
+    if len(s) <= limit:
+        return s
+    cut = s[: limit - 2].rstrip()
+    nl = cut.rfind("\n")
+    return (cut[:nl].rstrip() if nl > 0 else cut) + "\n…"
 
 
 def _truncate(s: str, limit: int) -> str:
