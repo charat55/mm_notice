@@ -42,12 +42,14 @@
 - [ ] フォーラムの権限を everyone から外し、MM_NOTICE（またはそのロール）だけに付け直す（ユーザー作業）
 - [ ] テスト投稿6件の後片付け（残すか削除するか）
 
-### Step 4. GitHub Actions ← 実装済み・Secrets 登録と初回実行待ち
+### Step 4. GitHub Actions ✅ ほぼ完了（新着が出たときの実動作確認待ち）
 - [x] main: 取得 → 新着判定 → 通知 → 状態保存（解析は Step 5 で追加）
 - [x] `.github/workflows/notify.yml`（15分ごとの cron と手動実行）
 - [x] `data/` を Actions からコミットして戻す（`contents: write`、`concurrency` で1本ずつ、push 前に pull --rebase）
-- [ ] Secrets 登録（`DISCORD_BOT_TOKEN` / `DISCORD_CHANNEL_ID`。`OPENAI_API_KEY` は Step 5 まで不要）← ユーザー作業
-- [ ] 手動実行（Run workflow）で初回動作確認 → 15分ごとの自動実行を数回見守る
+- [x] Secrets 登録（`DISCORD_BOT_TOKEN` / `DISCORD_CHANNEL_ID`）
+- [x] 手動実行で初回動作確認（1分57秒、エラー0、変化なしのため投稿とコミットは無し）
+- [ ] 新着が出たときに、Actions からの投稿・`data/` のコミット・二重投稿が無いことを確認
+- [ ] Step 5 の前に `OPENAI_API_KEY` を Secrets に登録
 
 ### Step 5. LLM 解析（`src/analyzer.py`）
 - [ ] event / notice(キャンペーン) 記事を対象に「期間・参加条件・報酬・注意事項」を構造化抽出（JSON出力）
