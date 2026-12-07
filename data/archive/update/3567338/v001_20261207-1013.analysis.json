@@ -1,0 +1,40 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 4.4,
+  "input_tokens": 2406,
+  "output_tokens": 657,
+  "result": {
+    "actionable": true,
+    "summary": "新コンテンツ「レイド」とアビス難易度「HELL1」、新アイテム「友情袋」などが追加されました。レイド報酬やハロウィンイベント、パック販売も案内されています。",
+    "period_start": "2026-10-26 06:00",
+    "period_end": null,
+    "actions": [
+      {
+        "requirement": "キャラクターレベル65を達成し、クエスト「遥かなる海へ」をクリアしてレイドに挑戦する",
+        "reward": "遠征の証",
+        "deadline": null
+      },
+      {
+        "requirement": "アビス難易度「HELL1」をプレイする",
+        "reward": null,
+        "deadline": "2026-10-26 06:00"
+      },
+      {
+        "requirement": "レイド実装記念のパック商品をキャッシュショップ>[パック]で購入する",
+        "reward": null,
+        "deadline": null
+      },
+      {
+        "requirement": "11月4日(水)のメンテナンス後に「2026ハロウィンコイン」を売却する",
+        "reward": null,
+        "deadline": "2026-11-04 メンテナンス後"
+      }
+    ],
+    "cautions": [
+      "レイド報酬は週1回まで",
+      "友情袋にはシーズン中の獲得上限がある",
+      "友情袋の最大獲得上限は毎週水曜06:00に増加する"
+    ]
+  }
+}

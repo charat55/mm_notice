@@ -1,0 +1,19 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 2.3,
+  "input_tokens": 1670,
+  "output_tokens": 217,
+  "result": {
+    "actionable": false,
+    "summary": "PC版では「NEXONダイレクト支払い」が利用でき、NEXONポイントは使えません。決済完了後の取り消し・払い戻しはできないため、購入内容の確認が必要です。",
+    "period_start": null,
+    "period_end": null,
+    "actions": [],
+    "cautions": [
+      "NEXONポイントはご利用いただけません。",
+      "決済完了後の取り消し・払い戻しは承っておりません。",
+      "ご購入内容をよくご確認のうえ、お手続きをお願いいたします。"
+    ]
+  }
+}

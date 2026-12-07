@@ -1,0 +1,13 @@
+{
+  "model": null,
+  "prompt_version": 1,
+  "skipped_reason": "keyword:禁止",
+  "result": {
+    "actionable": false,
+    "summary": "",
+    "period_start": null,
+    "period_end": null,
+    "actions": [],
+    "cautions": []
+  }
+}

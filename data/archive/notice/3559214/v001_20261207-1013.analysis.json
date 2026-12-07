@@ -1,0 +1,29 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 2.8,
+  "input_tokens": 1786,
+  "output_tokens": 338,
+  "result": {
+    "actionable": true,
+    "summary": "クーポンの登録方法が案内されています。PC/Androidはゲーム内の[クーポン登録]、iOSは会員コードを使って[サポートセンター]の[クーポン]から入力します。",
+    "period_start": null,
+    "period_end": null,
+    "actions": [
+      {
+        "requirement": "PC版・Android端末で、ゲーム内の[環境設定]>[アカウント]>[クーポン登録]からクーポン番号を入力し、受け取りキャラクターを選択する",
+        "reward": null,
+        "deadline": null
+      },
+      {
+        "requirement": "iOS端末で、会員コードを準備したうえで、ゲーム内の[環境設定]>[アカウント]>[サポートセンター]>[クーポン]から会員コードとクーポンを入力し、受け取りキャラクターを選択する",
+        "reward": null,
+        "deadline": null
+      }
+    ],
+    "cautions": [
+      "クーポン番号入力後、アイテム付与まで時間がかかる場合がある",
+      "ポストに届かない場合は、受け取り指定したキャラクターで再度ログインして確認する"
+    ]
+  }
+}

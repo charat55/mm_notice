@@ -1,0 +1,34 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 3.0,
+  "input_tokens": 1789,
+  "output_tokens": 358,
+  "result": {
+    "actionable": true,
+    "summary": "エリンに滞在した累積接続時間に応じて、毎日報酬がもらえる常時開催イベントです。15分、30分、60分でそれぞれアイテムやゴールドを受け取れます。",
+    "period_start": null,
+    "period_end": null,
+    "actions": [
+      {
+        "requirement": "エリンに累積15分滞在する",
+        "reward": "にゃんにゃんマジックボム ×3",
+        "deadline": null
+      },
+      {
+        "requirement": "エリンに累積30分滞在する",
+        "reward": "ゴールド ×20,000",
+        "deadline": null
+      },
+      {
+        "requirement": "エリンに累積60分滞在する",
+        "reward": "レア錬金術再燃触媒 ×1",
+        "deadline": null
+      }
+    ],
+    "cautions": [
+      "ミッションの進捗はサーバー単位で管理される",
+      "集中プレイイベントは毎日06:00に切り替わる"
+    ]
+  }
+}

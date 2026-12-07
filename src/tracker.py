@@ -121,6 +121,8 @@ def _collect_articles(
         title_changed = rec is not None and rec["title"] != item.title
         if rec is not None and rec.get("tag") != item.tag:  # 実施中 → 終了 など。通知はしない
             rec["tag"] = item.tag
+        if rec is not None and item.thumbnail_url and rec.get("thumbnail") != item.thumbnail_url:
+            rec["thumbnail"] = item.thumbnail_url  # サーバーイベントのカバー画像に使う
         if rec is not None and not title_changed and item.article_id not in body_check_ids:
             continue  # 既読・タイトル同じ・本文チェック対象外
 
@@ -183,6 +185,9 @@ def _article_record(item: ListItem, version: int, prev: dict | None, now: str) -
         "first_seen": prev["first_seen"] if prev else now,
         "last_changed": now,
     }
+    thumbnail = item.thumbnail_url or (prev or {}).get("thumbnail")
+    if thumbnail:
+        record["thumbnail"] = thumbnail  # event 一覧のバナー（770x280）。サーバーイベントのカバー画像に使う
     if prev and prev.get("threads"):
         record["threads"] = dict(prev["threads"])
     return record

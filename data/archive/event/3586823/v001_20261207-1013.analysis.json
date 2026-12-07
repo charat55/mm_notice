@@ -1,0 +1,23 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 2.5,
+  "input_tokens": 1800,
+  "output_tokens": 278,
+  "result": {
+    "actionable": true,
+    "summary": "新クラス「電撃術師」を育成すると、クラスレベルに応じて報酬がもらえるイベントです。",
+    "period_start": "2026-11-25 00:00",
+    "period_end": "2026-12-09 05:59",
+    "actions": [
+      {
+        "requirement": "新たなクラス「電撃術師」を育成し、クラスレベルを上げる",
+        "reward": "エリートアクセサリルーン選択ボックス:電撃術師、エピック錬金術再燃触媒、不格好なスタープリズム など",
+        "deadline": "2026-12-09 05:59"
+      }
+    ],
+    "cautions": [
+      "ミッションの進捗はサーバーごとに管理されます。"
+    ]
+  }
+}

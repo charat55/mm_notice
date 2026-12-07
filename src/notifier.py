@@ -64,7 +64,9 @@ ISSUE_ANSWER_BYTES = 6000
 
 
 class DiscordError(RuntimeError):
-    pass
+    def __init__(self, message: str, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status  # HTTP ステータス（403 = 権限不足 など）
 
 
 class DiscordNotifier:
@@ -76,7 +78,9 @@ class DiscordNotifier:
             timeout=30,
         )
         self._last_send = 0.0
+        self.bot_user_id: str = self._request("GET", "/users/@me")["id"]
         channel = self._request("GET", f"/channels/{channel_id}")
+        self.guild_id: str = channel["guild_id"]
         self.channel_type: int = channel["type"]
         if self.channel_type not in FORUM_TYPES | TEXT_TYPES:
             raise DiscordError(
@@ -135,8 +139,17 @@ class DiscordNotifier:
             body["applied_tags"] = [tag_id]
         elif self._require_tag:
             raise DiscordError(f"タグ「{TAG_NAMES.get(change.category)}」がフォーラムにありません（タグ必須）")
-        thread = self._request("POST", f"/channels/{self.channel_id}/threads", json=body, throttle=True)
-        thread_id = thread["id"]
+        try:
+            thread_id = self._request("POST", f"/channels/{self.channel_id}/threads", json=body, throttle=True)["id"]
+        except DiscordError:
+            # 失敗と返っても投稿だけ作られていることがある（2026-12-07 に 413 で実際に起きた）。
+            # Bot が直前に作った同名の投稿があれば、それを使って続きを送り、重複投稿を防ぐ。
+            thread_id = self._find_recent_own_thread(name)
+            if thread_id is None:
+                raise
+            log.warning("投稿の作成は失敗と返りましたが、作成済みの投稿 %s が見つかったので続きを送ります", thread_id)
+            if not self._starter_message_exists(thread_id):
+                self._send_message(thread_id, messages[0])
         for m in messages[1:]:
             try:
                 self._send_message(thread_id, m)
@@ -244,11 +257,41 @@ class DiscordNotifier:
     def _send_message(self, channel_id: str, payload: dict) -> dict:
         return self._request("POST", f"/channels/{channel_id}/messages", json=payload, throttle=True)
 
+    def _find_recent_own_thread(self, name: str, within_sec: int = 600) -> str | None:
+        """このフォーラムで Bot が直近 within_sec 秒以内に作った、同じ名前の投稿を探す。"""
+        try:
+            active = self._request("GET", f"/guilds/{self.guild_id}/threads/active")
+        except DiscordError:
+            return None
+        now_ms = time.time() * 1000
+        for t in active.get("threads", []):
+            created_ms = (int(t["id"]) >> 22) + 1420070400000  # Discord の ID には作成時刻が入っている
+            if (
+                t.get("parent_id") == self.channel_id
+                and t.get("owner_id") == self.bot_user_id
+                and t.get("name") == name
+                and now_ms - created_ms <= within_sec * 1000
+            ):
+                return t["id"]
+        return None
+
+    def _starter_message_exists(self, thread_id: str) -> bool:
+        """フォーラム投稿の最初のメッセージ（ID は投稿と同じ）があるか。"""
+        try:
+            self._request("GET", f"/channels/{thread_id}/messages/{thread_id}")
+            return True
+        except DiscordError:
+            return False
+
     def _rename_thread(self, thread_id: str, title: str) -> None:
         try:
             self._request("PATCH", f"/channels/{thread_id}", json={"name": _truncate(title, THREAD_NAME_MAX)})
         except DiscordError as e:
             log.info("スレッド名の変更をスキップ: %s", e)
+
+    def request(self, method: str, path: str, *, json: dict | None = None, throttle: bool = False) -> dict:
+        """Discord API を呼ぶ（レート制限・再試行つき）。サーバーイベントの同期などからも使う。"""
+        return self._request(method, path, json=json, throttle=throttle)
 
     def _request(self, method: str, path: str, *, json: dict | None = None, throttle: bool = False) -> dict:
         for attempt in range(1, MAX_RETRIES + 1):
@@ -272,7 +315,7 @@ class DiscordNotifier:
                 time.sleep(2**attempt)
                 continue
             if not res.is_success:
-                raise DiscordError(f"{method} {path} → HTTP {res.status_code}: {res.text[:300]}")
+                raise DiscordError(f"{method} {path} → HTTP {res.status_code}: {res.text[:300]}", res.status_code)
             return res.json() if res.content else {}
         raise DiscordError(f"{method} {path}: {MAX_RETRIES} 回試して失敗しました")
 

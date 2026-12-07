@@ -184,11 +184,9 @@ def format_extraction(result: dict) -> str | None:
 # --------------------------------------------------------------------------
 # CLI（保存済みの版で精度を確認する）
 # --------------------------------------------------------------------------
-def _load_latest_md(article_dir: Path) -> tuple[dict, str]:
-    mds = sorted(p for p in article_dir.glob("v*_*.md"))
-    if not mds:
-        raise SystemExit(f"{article_dir} に版がありません")
-    text = mds[-1].read_text(encoding="utf-8")
+def load_markdown(md_path: Path) -> tuple[dict, str]:
+    """保存済みの版（.md）からメタ情報と本文を読む。"""
+    text = md_path.read_text(encoding="utf-8")
     head, _, body = text.partition("\n---\n")
     meta = {"title": head.splitlines()[0].lstrip("# ").strip()}
     for line in head.splitlines():
@@ -216,7 +214,10 @@ def _main(argv: list[str] | None = None) -> int:
         raise SystemExit("OPENAI_API_KEY が未設定です")
 
     for d in args.dirs:
-        meta, body = _load_latest_md(d)
+        mds = sorted(d.glob("v*_*.md"))
+        if not mds:
+            raise SystemExit(f"{d} に版がありません")
+        meta, body = load_markdown(mds[-1])
         out = analyzer.analyze(meta["title"], meta.get("category", ""), meta.get("tag", ""), meta.get("published_at"), body)
         print(f"\n===== {meta['title']}  [{d.parent.name}/{d.name}] 本文{len(body)}字")
         print(f"({out['model']} / {out['elapsed_sec']}秒 / 入力{out['input_tokens']}・出力{out['output_tokens']}トークン)")

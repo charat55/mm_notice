@@ -1,0 +1,45 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 3.8,
+  "input_tokens": 2558,
+  "output_tokens": 557,
+  "result": {
+    "actionable": true,
+    "summary": "Appleアカウント利用時にキャラクターが表示されない場合の対処方法と、PC版/Android版のAppleログイン解放時刻を案内しています。",
+    "period_start": "2026-10-21 14:00ごろ",
+    "period_end": null,
+    "actions": [
+      {
+        "requirement": "PC版・Android版から「Appleでサインイン」を使用してログインする",
+        "reward": null,
+        "deadline": "2026-10-21 14:00ごろ"
+      },
+      {
+        "requirement": "キャラクターが表示されない場合、タイトル画面でサーバーを選びなおし、キャラクターがいるサーバーを選択して再度「ゲーム開始」をタップする",
+        "reward": null,
+        "deadline": null
+      },
+      {
+        "requirement": "タイトル画面に[PC連携]が表示されている場合、[PC連携]をタップして追加認証を行う",
+        "reward": null,
+        "deadline": null
+      },
+      {
+        "requirement": "iPhone・iPad版で起動時に追加認証を求められた場合、[認証する]を選び、Appleアカウントでサインイン後に確認画面で[読み込む]をタップする",
+        "reward": null,
+        "deadline": null
+      },
+      {
+        "requirement": "iPhone・iPad版とPC版で別々のキャラクターを作成していた場合、PC版・Android版を使う前にiPhone・iPad版でゲームデータの引継ぎ手続きを完了する",
+        "reward": null,
+        "deadline": null
+      }
+    ],
+    "cautions": [
+      "ゲームデータの引継ぎ手続きは原則1回のみで、完了後は別のゲームデータに変更できません。",
+      "手続き前にPC版・Android版へログインすると、キャラクターデータが表示されない、または新しいゲームデータが作成される場合があります。",
+      "引き継ぐキャラクター名とサーバー名を十分に確認し、希望と異なる場合は[読み込む]を押さずにキャンセルしてください。"
+    ]
+  }
+}

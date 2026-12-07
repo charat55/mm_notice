@@ -1,0 +1,21 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 2.7,
+  "input_tokens": 2334,
+  "output_tokens": 319,
+  "result": {
+    "actionable": true,
+    "summary": "10/14アップデートで、ハロウィン限定商品や新イベント、新コンテンツ「アビス」「亡霊の塔」などが追加されました。クエスト「優れた回復ポーションについて」をクリアすると報酬がもらえます。",
+    "period_start": "2026-10-14 11:00",
+    "period_end": null,
+    "actions": [
+      {
+        "requirement": "クエスト「優れた回復ポーションについて」をクリアする",
+        "reward": "優れた回復ポーション選択ボックス",
+        "deadline": null
+      }
+    ],
+    "cautions": []
+  }
+}

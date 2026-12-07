@@ -1,0 +1,24 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 2.0,
+  "input_tokens": 1682,
+  "output_tokens": 178,
+  "result": {
+    "actionable": true,
+    "summary": "指定期間中に満足度調査アンケート回答フォームから回答する案内です。",
+    "period_start": "2026-11-04 メンテナンス後",
+    "period_end": "2026-11-11 05:59",
+    "actions": [
+      {
+        "requirement": "満足度調査アンケートをクリックして専用の回答フォームから回答する",
+        "reward": null,
+        "deadline": "2026-11-11 05:59"
+      }
+    ],
+    "cautions": [
+      "回答期間は2026-11-11 05:59まで",
+      "お知らせ内容および実施期間は予告なく変更または終了する場合がある"
+    ]
+  }
+}

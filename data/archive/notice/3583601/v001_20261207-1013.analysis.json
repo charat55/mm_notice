@@ -1,0 +1,15 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 2.3,
+  "input_tokens": 2085,
+  "output_tokens": 195,
+  "result": {
+    "actionable": false,
+    "summary": "ハロウィン最高の1枚!スクリーンショットコンテスト!の結果発表です。SS部門・AR部門それぞれの最優秀賞、アイデア賞、優秀賞の受賞者が公開されました。",
+    "period_start": null,
+    "period_end": null,
+    "actions": [],
+    "cautions": []
+  }
+}

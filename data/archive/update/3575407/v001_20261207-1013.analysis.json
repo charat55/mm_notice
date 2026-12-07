@@ -1,0 +1,23 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 2.7,
+  "input_tokens": 2027,
+  "output_tokens": 277,
+  "result": {
+    "actionable": true,
+    "summary": "アップデートで【推しの子】コラボを含む新イベントと新パックを追加。機能改善のお礼として「転生石」が配布されています。",
+    "period_start": "2026-11-11 13:00",
+    "period_end": null,
+    "actions": [
+      {
+        "requirement": "ポストから「転生石」を受け取る",
+        "reward": "転生石",
+        "deadline": "2026-12-16 23:59"
+      }
+    ],
+    "cautions": [
+      "受取期限を過ぎると「転生石」は受け取れません。"
+    ]
+  }
+}

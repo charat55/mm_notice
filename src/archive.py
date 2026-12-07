@@ -68,6 +68,29 @@ class Archive:
                 json.dumps(snap.analysis, ensure_ascii=False, indent=2),
             )
 
+    # ---- 読み出し -----------------------------------------------------------
+    def article_dir(self, category: str, item_id: str) -> Path:
+        return self.root / category / item_id
+
+    def latest_markdown(self, category: str, item_id: str) -> Path | None:
+        """最新の版の .md。"""
+        latest = _latest_version_file(self.article_dir(category, item_id))
+        return latest[1] if latest else None
+
+    def latest_analysis(self, category: str, item_id: str) -> dict | None:
+        """抽出結果がある版のうち最新のもの（無ければ None）。"""
+        directory = self.article_dir(category, item_id)
+        if not directory.is_dir():
+            return None
+        files = sorted(directory.glob("v*_*.analysis.json"))
+        if not files:
+            return None
+        return json.loads(files[-1].read_text(encoding="utf-8"))
+
+    def save_analysis(self, md_path: Path, analysis: dict) -> None:
+        """既存の版に抽出結果を後から付ける（既存記事の一括抽出用）。"""
+        _write(md_path.with_name(md_path.stem + ".analysis.json"), json.dumps(analysis, ensure_ascii=False, indent=2))
+
     # ---- 内部 -------------------------------------------------------------
     def _prepare(self, directory: Path, md: str, html: str | None, fetched_at: str) -> Snapshot:
         latest = _latest_version_file(directory)

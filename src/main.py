@@ -15,14 +15,17 @@ import argparse
 import logging
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 from . import analyzer as analyzer_mod
 from .archive import Archive
+from .discord_events import EventStore, sync_scheduled_events
+from .events import build_active_events, write_events_json
 from .notifier import DiscordNotifier
-from .scraper import SiteClient
+from .scraper import JST, SiteClient
 from .state import State
 from .tracker import KNOWN_ISSUES, ARTICLE_CATEGORIES, Change, apply_change, collect
 
@@ -99,9 +102,43 @@ def run(data_dir: Path, dry_run: bool, console: bool = False, analyze: bool = Tr
         analyzer = analyzer_mod.from_env() if (analyze and not dry_run) else None
         if analyzer is not None and result.changes:
             analyze_changes(result.changes, analyzer)
-        return _deliver(state, archive, notifier, result, dry_run)
+        code = _deliver(state, archive, notifier, result, dry_run)
+        if not update_events(data_dir, state, archive, notifier, dry_run):
+            code = 1
+        return code
     finally:
         notifier.close()
+
+
+def update_events(data_dir: Path, state: State, archive: Archive, notifier, dry_run: bool) -> bool:
+    """「現在有効なイベント一覧」を作り直し、Discord のサーバーイベントへ反映する。成功なら True。"""
+    now = datetime.now(JST)
+    events = build_active_events(state, archive, now)
+    log.info("現在有効なイベント: %d 件", len(events))
+    if dry_run:
+        return True
+    write_events_json(data_dir / "events.json", events)
+    if not isinstance(notifier, DiscordNotifier):
+        return True
+
+    # 記事キー → このサーバーのフォーラム投稿ID（イベントの「場所」のリンク先）
+    thread_ids = {
+        key: rec["threads"][notifier.channel_id]
+        for key, rec in state.articles.items()
+        if notifier.channel_id in rec.get("threads", {})
+    }
+    store = EventStore(data_dir / "discord_events.json")
+    r = sync_scheduled_events(notifier, events, store, thread_ids, now)
+    store.save()
+    if r.skipped_reason:
+        # 権限が無いサーバーではスキップするだけ（通知の失敗とは扱わない）
+        log.warning("サーバーイベントの反映をスキップ: %s", r.skipped_reason)
+        return True
+    log.info(
+        "サーバーイベント: 作成 %d / 更新 %d / 開催中へ %d / 終了 %d / エラー %d",
+        r.created, r.updated, r.started, r.ended, len(r.errors),
+    )
+    return not r.errors
 
 
 def _deliver(state: State, archive: Archive, notifier, result, dry_run: bool) -> int:
@@ -161,7 +198,8 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    logging.getLogger("httpx").setLevel(logging.WARNING)  # リクエスト毎のログは抑える
+    for name in ("httpx", "httpx2", "openai"):
+        logging.getLogger(name).setLevel(logging.WARNING)  # リクエスト毎のログは抑える
     return run(args.data_dir, args.dry_run, args.console, analyze=not args.no_analyze)
 
 

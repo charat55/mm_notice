@@ -1,0 +1,25 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 3.1,
+  "input_tokens": 1657,
+  "output_tokens": 315,
+  "result": {
+    "actionable": true,
+    "summary": "11月18日メンテナンス後、iOSの必要動作環境がiOS 17以上に変更されます。iOS16以下で遊んでいる人は、メンテナンスまでにバージョンアップが必要です。",
+    "period_start": "2026-11-18 メンテナンス後",
+    "period_end": null,
+    "actions": [
+      {
+        "requirement": "現在iOS16以下の環境でプレイしている場合、11月18日メンテナンスまでにiOSをバージョンアップする",
+        "reward": null,
+        "deadline": "2026-11-18 メンテナンスまで"
+      }
+    ],
+    "cautions": [
+      "iOS16以下では変更後の必要動作環境を満たせません。",
+      "iOSの必要動作環境の端末・RAMは変更ありません。",
+      "Androidの動作環境に変更はありません。"
+    ]
+  }
+}

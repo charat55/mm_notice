@@ -1,0 +1,25 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 2.4,
+  "input_tokens": 1718,
+  "output_tokens": 270,
+  "result": {
+    "actionable": true,
+    "summary": "端末登録を行うとバッグの最大重量が20アップします。NEXONアカウントにログインし、SMS認証と端末名登録を行うと完了です。",
+    "period_start": null,
+    "period_end": null,
+    "actions": [
+      {
+        "requirement": "タイトル画面から「端末登録」をタップし、NEXONアカウントにログインしてSMS認証と端末名登録を行う",
+        "reward": "バッグの最大重量が20アップ",
+        "deadline": null
+      }
+    ],
+    "cautions": [
+      "ゲーム/サービス別に登録できる端末は最大7台までです。",
+      "ゲーム/サービスから退会すると登録されている端末情報も削除されます。",
+      "電話番号の変更は、認証済の電話番号で認証してから行う必要があります。"
+    ]
+  }
+}

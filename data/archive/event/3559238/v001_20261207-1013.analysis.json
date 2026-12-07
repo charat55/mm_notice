@@ -1,0 +1,24 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": 1,
+  "elapsed_sec": 4.4,
+  "input_tokens": 1794,
+  "output_tokens": 262,
+  "result": {
+    "actionable": true,
+    "summary": "成長ミッション開催中。レベル上げやダンジョンクリアでミッションを進めると報酬がもらえます。",
+    "period_start": "2026-10-07 00:00",
+    "period_end": "別途お知らせまで",
+    "actions": [
+      {
+        "requirement": "レベルを上げる、またはダンジョンをクリアするなどして成長ミッションを進める",
+        "reward": "ファッションチケット、エリートミスティックダイス、ファッション装備「アンティークブリーズベレー帽」など",
+        "deadline": null
+      }
+    ],
+    "cautions": [
+      "ミッションの進捗はサーバー単位で管理されます。",
+      "ゴールドはキャラクター固有のアイテムです。"
+    ]
+  }
+}
