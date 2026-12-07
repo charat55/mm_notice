@@ -7,7 +7,7 @@
 - [x] `.env.example` / `.gitignore` 作成
 - [x] 公式サイト構造調査（→ `outcome.md` 参照）
 - [x] `git init`（main ブランチ）
-- [ ] GitHub リポジトリ作成（プライベート推奨）と初回コミット・push
+- [x] GitHub リポジトリ作成と初回コミット・push（`charat55/mm_notice`、公開リポジトリ）
 - [x] `requirements.txt`（httpx / beautifulsoup4 / lxml / openai / python-dotenv）と `.venv` 作成
 
 ### Step 1. スクレイピング単体（`src/scraper.py`）✅ 完了
@@ -30,13 +30,16 @@
 - [x] 書き換え前後の版と差分を `data/archive/` に保存（`src/archive.py`）
 - [x] `src/main.py`（`--dry-run` / `--data-dir`）と仮の ConsoleNotifier
 
-### Step 3. Discord 通知（`src/notifier.py`）← 次はここ
-- [ ] main.py の ConsoleNotifier を DiscordNotifier に差し替え（`send(change)` の形を維持）
-- [ ] 更新通知に「変更前タイトル」と差分の要点（追加された行の抜粋）を入れる
-- [ ] Bot Token で REST API（`POST /channels/{id}/messages`）を叩いて送信
-- [ ] Embed 形式（タイトル・URL・カテゴリ色分け・日付・メイン画像）
-- [ ] 本文が長い場合の分割（Embed description 4096字 / 合計6000字制限）
-- [ ] レート制限（429 / `retry_after`）対応
+### Step 3. Discord 通知（`src/notifier.py`）← 実装済み・実送信テスト待ち
+- [x] 毎回1ページ目の全記事の本文も比べる（本番データで誤検知0件、1回 約1分40秒）
+- [x] DiscordNotifier（REST API 直叩き）。フォーラムなら新着は新規投稿＋タグ、更新は同じスレッドへ差分を返信
+- [x] スレッドIDを state（`threads: {チャンネルID: スレッドID}`）に保存
+- [x] 本文の分割（3800字ごと）、画像ギャラリー（4枚まで）、残りの画像は続きのメッセージ
+- [x] レート制限（429 / `retry_after`）と 5xx の再試行、メンション無効化
+- [x] 保存済み67記事で投稿内容を組み立て、Discord の上限内に収まることを確認（送信はしていない）
+- [ ] **`.env` の `DISCORD_BOT_TOKEN` が Bot トークンの形式ではない（401）→ ユーザーに再設定を依頼中**
+- [ ] 実送信テスト（`data/` のコピーで新着2件・更新1件・不具合1件を作って送る）
+- [ ] Bot の権限確認: フォーラムで「投稿の作成」「スレッドでメッセージを送信」「埋め込みリンク」
 
 ### Step 4. オーケストレーション（`src/main.py`）と GitHub Actions
 - [ ] main: 取得 → 新着判定 → 解析 → 通知 → 状態保存

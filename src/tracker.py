@@ -6,9 +6,9 @@
 検知ルール:
 - 記事（notice / event / update）
   - 既読に無い ID → 新着（new）
-  - 既読にあるがタイトルが変わった → 更新（updated）。公式は更新時にタイトルへ
-    「[完了]」「(○月○日更新)」を付けるので、一覧のタイトルの変化を合図にする
-    （一覧だけで判定でき、毎回すべての詳細ページを読まずに済む）
+  - 既読にあるがタイトルが変わった → 更新（updated）
+  - 1ページ目（最新20件）は毎回詳細も読み、保存済みの最新版と本文・画像・公開日時を比べる。
+    違えば更新（タイトルを変えずに本文だけ直した場合も拾う）
   - タグだけの変化（event の 実施中 → 終了 など）は通知せず、状態だけ更新する
 - 不具合対応状況（knownissues）
   - key（カテゴリ＋内容）が既読に無い → 新着
@@ -55,6 +55,8 @@ class Change:
     previous_title: str | None = None
     detail: ArticleDetail | None = None  # 記事のとき
     issue: KnownIssue | None = None  # 不具合対応状況のとき
+    # 既に投稿済みの Discord スレッド {通知先チャンネルID: スレッドID}（更新時に返信先として使う）
+    threads: dict[str, str] = field(default_factory=dict)
     # 通知成功後に state へ書き込む内容
     state_section: Literal["articles", "known_issues"] = "articles"
     state_key: str = ""
@@ -105,6 +107,8 @@ def _collect_articles(
 ) -> None:
     seeding = not state.is_initialized(category)
     items = fetch_list(client, category, max_pages=None if seeding else 1)
+    # 本文まで比べる対象: 通常時の1ページ目（最新20件）
+    body_check_ids = set() if seeding else {i.article_id for i in items}
 
     if not seeding and all(state.article_key(category, i.article_id) not in state.articles for i in items):
         log.warning("%s: 1ページ目が全件未読のため追加ページも確認します", category)
@@ -114,14 +118,11 @@ def _collect_articles(
     for item in reversed(items):
         key = state.article_key(category, item.article_id)
         rec = state.articles.get(key)
-        if rec is None:
-            kind = "new"
-        elif rec["title"] != item.title:
-            kind = "updated"
-        else:
-            if rec.get("tag") != item.tag:  # 実施中 → 終了 など。通知はしない
-                rec["tag"] = item.tag
-            continue
+        title_changed = rec is not None and rec["title"] != item.title
+        if rec is not None and rec.get("tag") != item.tag:  # 実施中 → 終了 など。通知はしない
+            rec["tag"] = item.tag
+        if rec is not None and not title_changed and item.article_id not in body_check_ids:
+            continue  # 既読・タイトル同じ・本文チェック対象外
 
         try:
             detail = fetch_detail(client, category, item.article_id)
@@ -132,24 +133,48 @@ def _collect_articles(
             continue
 
         snap = archive.prepare_article(detail, fetched_at)
-        change = Change(
-            kind=kind,
-            category=category,
-            item_id=item.article_id,
-            title=item.title,
-            url=item.url,
-            snapshot=snap,
-            previous_title=rec["title"] if rec else None,
-            detail=detail,
-            state_section="articles",
-            state_key=key,
-            state_record=_article_record(item, snap.version, rec, fetched_at),
-        )
+        if rec is None:
+            kind = "new"
+        elif title_changed or (not snap.unchanged and snap.diff):
+            kind = "updated"  # タイトル、または本文・画像・公開日時が変わった
+        elif not snap.unchanged:
+            # 既読だが保存済みの版が無い（版保存の導入前など）→ 通知せず初版だけ保存
+            result.seeded.append(_article_change("new", category, item, snap, rec, detail, fetched_at))
+            continue
+        else:
+            continue  # 変化なし
+
+        change = _article_change(kind, category, item, snap, rec, detail, fetched_at)
         (result.seeded if seeding else result.changes).append(change)
 
 
+def _article_change(
+    kind: str,
+    category: str,
+    item: ListItem,
+    snap: Snapshot,
+    rec: dict | None,
+    detail: ArticleDetail,
+    fetched_at: str,
+) -> Change:
+    return Change(
+        kind=kind,  # type: ignore[arg-type]
+        category=category,
+        item_id=item.article_id,
+        title=item.title,
+        url=item.url,
+        snapshot=snap,
+        previous_title=rec["title"] if rec else None,
+        detail=detail,
+        threads=dict(rec.get("threads", {})) if rec else {},
+        state_section="articles",
+        state_key=State.article_key(category, item.article_id),
+        state_record=_article_record(item, snap.version, rec, fetched_at),
+    )
+
+
 def _article_record(item: ListItem, version: int, prev: dict | None, now: str) -> dict:
-    return {
+    record = {
         "title": item.title,
         "tag": item.tag,
         "date": item.date,
@@ -158,6 +183,9 @@ def _article_record(item: ListItem, version: int, prev: dict | None, now: str) -
         "first_seen": prev["first_seen"] if prev else now,
         "last_changed": now,
     }
+    if prev and prev.get("threads"):
+        record["threads"] = dict(prev["threads"])
+    return record
 
 
 def _collect_known_issues(
@@ -191,9 +219,11 @@ def _collect_known_issues(
             snapshot=snap,
             previous_title=f"{rec['status']}（{rec['updated']}）" if rec else None,
             issue=issue,
+            threads=dict(rec.get("threads", {})) if rec else {},
             state_section="known_issues",
             state_key=issue.key,
             state_record={
+                **({"threads": dict(rec["threads"])} if rec and rec.get("threads") else {}),
                 "tag": issue.tag,
                 "report": issue.report,
                 "status": issue.status,
