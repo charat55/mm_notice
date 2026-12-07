@@ -42,11 +42,12 @@
 - [ ] フォーラムの権限を everyone から外し、MM_NOTICE（またはそのロール）だけに付け直す（ユーザー作業）
 - [ ] テスト投稿6件の後片付け（残すか削除するか）
 
-### Step 4. GitHub Actions ← 次はここ
+### Step 4. GitHub Actions ← 実装済み・Secrets 登録と初回実行待ち
 - [x] main: 取得 → 新着判定 → 通知 → 状態保存（解析は Step 5 で追加）
-- [ ] `.github/workflows/notify.yml`（cron 15〜30分毎 + `workflow_dispatch`）
-- [ ] `data/`（notified.json と archive/）を Actions からコミットバック（`contents: write` 権限）。同時実行で競合しないよう `concurrency` を設定
-- [ ] Secrets 登録（`DISCORD_BOT_TOKEN` / `DISCORD_CHANNEL_ID` / `OPENAI_API_KEY`）
+- [x] `.github/workflows/notify.yml`（15分ごとの cron と手動実行）
+- [x] `data/` を Actions からコミットして戻す（`contents: write`、`concurrency` で1本ずつ、push 前に pull --rebase）
+- [ ] Secrets 登録（`DISCORD_BOT_TOKEN` / `DISCORD_CHANNEL_ID`。`OPENAI_API_KEY` は Step 5 まで不要）← ユーザー作業
+- [ ] 手動実行（Run workflow）で初回動作確認 → 15分ごとの自動実行を数回見守る
 
 ### Step 5. LLM 解析（`src/analyzer.py`）
 - [ ] event / notice(キャンペーン) 記事を対象に「期間・参加条件・報酬・注意事項」を構造化抽出（JSON出力）
