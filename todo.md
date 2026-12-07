@@ -30,19 +30,20 @@
 - [x] 書き換え前後の版と差分を `data/archive/` に保存（`src/archive.py`）
 - [x] `src/main.py`（`--dry-run` / `--data-dir`）と仮の ConsoleNotifier
 
-### Step 3. Discord 通知（`src/notifier.py`）← 実装済み・実送信テスト待ち
+### Step 3. Discord 通知（`src/notifier.py`）✅ 完了
 - [x] 毎回1ページ目の全記事の本文も比べる（本番データで誤検知0件、1回 約1分40秒）
 - [x] DiscordNotifier（REST API 直叩き）。フォーラムなら新着は新規投稿＋タグ、更新は同じスレッドへ差分を返信
 - [x] スレッドIDを state（`threads: {チャンネルID: スレッドID}`）に保存
 - [x] 本文の分割（3800字ごと）、画像ギャラリー（4枚まで）、残りの画像は続きのメッセージ
 - [x] レート制限（429 / `retry_after`）と 5xx の再試行、メンション無効化
 - [x] 保存済み67記事で投稿内容を組み立て、Discord の上限内に収まることを確認（送信はしていない）
-- [ ] **`.env` の `DISCORD_BOT_TOKEN` が Bot トークンの形式ではない（401）→ ユーザーに再設定を依頼中**
-- [ ] 実送信テスト（`data/` のコピーで新着2件・更新1件・不具合1件を作って送る）
-- [ ] Bot の権限確認: フォーラムで「投稿の作成」「スレッドでメッセージを送信」「埋め込みリンク」
+- [x] `.env` のトークン差し替え・Bot のテストサーバー参加（フォーラム `mm_notice`、タグ必須、タグ4種）
+- [x] 実送信テスト（`data/` のコピーで、新着2件・更新1件・不具合1件の投稿と、既存スレッドへの差分返信2件）
+- [ ] フォーラムの権限を everyone から外し、MM_NOTICE（またはそのロール）だけに付け直す（ユーザー作業）
+- [ ] テスト投稿6件の後片付け（残すか削除するか）
 
-### Step 4. オーケストレーション（`src/main.py`）と GitHub Actions
-- [ ] main: 取得 → 新着判定 → 解析 → 通知 → 状態保存
+### Step 4. GitHub Actions ← 次はここ
+- [x] main: 取得 → 新着判定 → 通知 → 状態保存（解析は Step 5 で追加）
 - [ ] `.github/workflows/notify.yml`（cron 15〜30分毎 + `workflow_dispatch`）
 - [ ] `data/`（notified.json と archive/）を Actions からコミットバック（`contents: write` 権限）。同時実行で競合しないよう `concurrency` を設定
 - [ ] Secrets 登録（`DISCORD_BOT_TOKEN` / `DISCORD_CHANNEL_ID` / `OPENAI_API_KEY`）
