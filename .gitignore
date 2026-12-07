@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Playwright（フォールバック用に導入した場合）
+playwright-report/
+test-results/
+
+# 調査・デバッグ用の一時ファイル
+tmp/
+*.log
+debug_*.html
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

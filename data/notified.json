@@ -1,0 +1,1146 @@
+{
+  "schema_version": 1,
+  "initialized": [
+    "event",
+    "knownissues",
+    "notice",
+    "update"
+  ],
+  "articles": {
+    "event:3559238": {
+      "title": "「7段階の成長ミッション」開催！",
+      "tag": "実施中",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3559238?pageNo=2&blockStartNo=1&blockStartKey=253402300799&blockStartKey=9223372036854775807",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3559239": {
+      "title": "「冒険者の旅路」開催！",
+      "tag": "実施中",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3559239?pageNo=2&blockStartNo=1&blockStartKey=253402300799&blockStartKey=9223372036854775807",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3559242": {
+      "title": "毎日ログインして報酬をGETしよう！",
+      "tag": "実施中",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3559242?pageNo=2&blockStartNo=1&blockStartKey=253402300799&blockStartKey=9223372036854775807",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3559245": {
+      "title": "「集中プレイイベント」開催！",
+      "tag": "実施中",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3559245?pageNo=2&blockStartNo=1&blockStartKey=253402300799&blockStartKey=9223372036854775807",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3559246": {
+      "title": "「マイホームへ遊びに来てください！」開催！",
+      "tag": "実施中",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3559246?pageNo=2&blockStartNo=1&blockStartKey=253402300799&blockStartKey=9223372036854775807",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3562983": {
+      "title": "ハッピーハロウィンネコ！肉球スタンプ！",
+      "tag": "終了",
+      "date": "2026-10-14",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3562983?pageNo=2&blockStartNo=1&blockStartKey=253402300799&blockStartKey=9223372036854775807",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3562985": {
+      "title": "エイミーの魔女のスープを完成させよう！",
+      "tag": "終了",
+      "date": "2026-10-14",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3562985?pageNo=2&blockStartNo=1&blockStartKey=253402300799&blockStartKey=9223372036854775807",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3562986": {
+      "title": "ダンバートンに不気味な気配が！",
+      "tag": "終了",
+      "date": "2026-10-14",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3562986",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3562987": {
+      "title": "高くなった塔、更なる試練",
+      "tag": "終了",
+      "date": "2026-10-14",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3562987",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3562988": {
+      "title": "冒険者よ！レイドに備えよ！",
+      "tag": "終了",
+      "date": "2026-10-14",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3562988",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3564046": {
+      "title": "【推しの子】×マビノギモバイル コラボイベント",
+      "tag": "実施中",
+      "date": "2026-11-04",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3564046",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3567322": {
+      "title": "怪盗と番人",
+      "tag": "終了",
+      "date": "2026-10-21",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3567322",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3567323": {
+      "title": "迷路に潜む闇",
+      "tag": "終了",
+      "date": "2026-10-21",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3567323",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3571883": {
+      "title": "アビス、地獄の呼び声",
+      "tag": "終了",
+      "date": "2026-10-28",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3571883",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3571886": {
+      "title": "エリンの秋を満喫しよう！",
+      "tag": "終了",
+      "date": "2026-10-28",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3571886",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3575376": {
+      "title": "秋だニャン！肉球スタンプイベント (11月27日14:30更新)",
+      "tag": "終了",
+      "date": "2026-11-04",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3575376",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3575377": {
+      "title": "高くなった塔、深まる試練",
+      "tag": "終了",
+      "date": "2026-11-04",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3575377",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3575409": {
+      "title": "狩り場を支配する者たち",
+      "tag": "実施中",
+      "date": "2026-11-11",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3575409",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3575411": {
+      "title": "荒野にチェックイン！",
+      "tag": "終了",
+      "date": "2026-11-18",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3575411",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3586823": {
+      "title": "閃光の主",
+      "tag": "実施中",
+      "date": "2026-11-25",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3586823",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3586824": {
+      "title": "荒野を切り拓こう",
+      "tag": "実施中",
+      "date": "2026-11-25",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3586824",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3586825": {
+      "title": "冒険者ギルドの補給商店",
+      "tag": "実施中",
+      "date": "2026-11-25",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3586825",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3586826": {
+      "title": "緑の畑へようこそ",
+      "tag": "実施中",
+      "date": "2026-11-25",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3586826",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3592461": {
+      "title": "一緒に遊ぼ！フレンド招待イベント",
+      "tag": "実施中",
+      "date": "2026-12-02",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3592461",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3592468": {
+      "title": "勤勉な冒険者の備え",
+      "tag": "実施中",
+      "date": "2026-12-02",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3592468",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3592493": {
+      "title": "作って、集めて、飾ろう！",
+      "tag": "実施中",
+      "date": "2026-12-02",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3592493",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "event:3595859": {
+      "title": "幻影の囁き",
+      "tag": "実施中",
+      "date": "2026-12-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3595859",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3559212": {
+      "title": "端末登録のご案内",
+      "tag": "お知らせ",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3559212?pageNo=2&blockStartNo=1&blockStartKey=253402300799&blockStartKey=9223372036854775807",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3559214": {
+      "title": "クーポンの使用方法に関するご案内",
+      "tag": "お知らせ",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3559214",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3559215": {
+      "title": "PC版からのアイテム購入における注意事項",
+      "tag": "お知らせ",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3559215",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3559219": {
+      "title": "正式サービス開始のご案内",
+      "tag": "お知らせ",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3559219",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3559220": {
+      "title": "正式サービス開始記念プレゼント！",
+      "tag": "お知らせ",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3559220",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3562602": {
+      "title": "[完了]10月14日(水) メンテナンスのお知らせ(10月14日 11:00更新)",
+      "tag": "メンテナンス情報",
+      "date": "2026-10-13",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3562602",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3566825": {
+      "title": "[完了]10月21日(水) メンテナンスのお知らせ(10月21日 11:00更新)",
+      "tag": "メンテナンス情報",
+      "date": "2026-10-20",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3566825",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3566868": {
+      "title": "【推しの子】×マビノギモバイルコラボ開催決定のお知らせ",
+      "tag": "お知らせ",
+      "date": "2026-10-21",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3566868",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3567113": {
+      "title": "ハロウィン最高の1枚！スクリーンショットコンテスト！",
+      "tag": "キャンペーン",
+      "date": "2026-10-21",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3567113",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3567567": {
+      "title": "Appleアカウント利用時にキャラクターが表示されない場合について",
+      "tag": "お知らせ",
+      "date": "2026-10-21",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3567567",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3571480": {
+      "title": "[完了]10月28日(水) メンテナンスのお知らせ(10月28日 13:00更新)",
+      "tag": "メンテナンス情報",
+      "date": "2026-10-27",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3571480",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3574541": {
+      "title": "[完了]11月4日(水) メンテナンスのお知らせ(11月4日 14:00更新)",
+      "tag": "メンテナンス情報",
+      "date": "2026-11-02",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3574541",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3575408": {
+      "title": "アンケートのご案内",
+      "tag": "お知らせ",
+      "date": "2026-11-04",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3575408",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3577162": {
+      "title": "11月4日(水)アップデート内容のご案内不足に関するお詫びと今後の対応について",
+      "tag": "お知らせ",
+      "date": "2026-11-06",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3577162",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3578464": {
+      "title": "[完了]11月11日(水) メンテナンスのお知らせ(11月11日 13:00更新)",
+      "tag": "メンテナンス情報",
+      "date": "2026-11-09",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3578464",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3579424": {
+      "title": "11月18日(水) 必要動作環境変更のお知らせ(iOS)",
+      "tag": "お知らせ",
+      "date": "2026-11-11",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3579424",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3582561": {
+      "title": "[完了]11月18日(水)メンテナンスのお知らせ(11月18日10:00更新)",
+      "tag": "メンテナンス情報",
+      "date": "2026-11-17",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3582561",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3582583": {
+      "title": "【重要】クライアントデータの不正解析および未公開情報の公開に対する注意喚起",
+      "tag": "お知らせ",
+      "date": "2026-11-17",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3582583",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3583016": {
+      "title": "【予告】大型アップデートの情報を先行公開！",
+      "tag": "お知らせ",
+      "date": "2026-11-18",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3583016",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3583601": {
+      "title": "ハロウィン最高の1枚！スクリーンショットコンテスト！結果発表！",
+      "tag": "お知らせ",
+      "date": "2026-11-19",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3583601",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "notice:3586353": {
+      "title": "[完了]11月25日(水)メンテナンスのお知らせ(11月25日13:00更新)",
+      "tag": "メンテナンス情報",
+      "date": "2026-11-24",
+      "url": "https://mabinogimobile.nexon.co.jp/news/notice/3586353",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3559225": {
+      "title": "伝説ファッション装備「コズミックスターチャイルド」",
+      "tag": "ショップ",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3559225",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3559229": {
+      "title": "冒険者パスのご案内",
+      "tag": "ショップ",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3559229",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3559231": {
+      "title": "ミスティックアルカナトータルパック",
+      "tag": "ショップ",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3559231",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3559235": {
+      "title": "ファッションラッキーボックス＆ペットラッキーボックス！",
+      "tag": "ショップ",
+      "date": "2026-10-07",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3559235",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3562989": {
+      "title": "10月14日(水) アップデートのお知らせ",
+      "tag": "アップデート",
+      "date": "2026-10-14",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3562989",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3564044": {
+      "title": "【推しの子】×マビノギモバイル コラボラッキーボックス！",
+      "tag": "ショップ",
+      "date": "2026-11-04",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3564044",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3564045": {
+      "title": "【推しの子】×マビノギモバイル コラボパック",
+      "tag": "ショップ",
+      "date": "2026-11-04",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3564045",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3567338": {
+      "title": "10月21日(水) アップデートのお知らせ",
+      "tag": "アップデート",
+      "date": "2026-10-21",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3567338",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3571892": {
+      "title": "10月28日(水)アップデートのお知らせ",
+      "tag": "アップデート",
+      "date": "2026-10-28",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3571892",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3571893": {
+      "title": "ファッションラッキーボックス＆ペットラッキーボックス！",
+      "tag": "ショップ",
+      "date": "2026-10-28",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3571893",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3575397": {
+      "title": "11月4日(水)冒険者パスのご案内",
+      "tag": "ショップ",
+      "date": "2026-11-04",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3575397",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3575405": {
+      "title": "11月4日(水)アップデートのお知らせ (11月9日 21:15更新)",
+      "tag": "アップデート",
+      "date": "2026-11-04",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3575405",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3575407": {
+      "title": "11月11日(水)アップデートのお知らせ",
+      "tag": "アップデート",
+      "date": "2026-11-11",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3575407",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3582639": {
+      "title": "11月18日(水)アップデートのお知らせ",
+      "tag": "アップデート",
+      "date": "2026-11-18",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3582639",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3586725": {
+      "title": "11月25日(水)アップデートのお知らせ(11月25日 13:30更新)",
+      "tag": "アップデート",
+      "date": "2026-11-25",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3586725",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3586833": {
+      "title": "伝説ファッション装備「エルダーウッドソヴリン」",
+      "tag": "ショップ",
+      "date": "2026-11-25",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3586833",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3586835": {
+      "title": "ロイヤルハーモニートータルパック",
+      "tag": "ショップ",
+      "date": "2026-11-25",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3586835",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3586836": {
+      "title": "11月25日(水)冒険者パスのご案内",
+      "tag": "ショップ",
+      "date": "2026-11-25",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3586836",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "update:3586838": {
+      "title": "11月25日(水)ファッションラッキーボックス＆ペットラッキーボックス！ (11月27日14:30更新)",
+      "tag": "ショップ",
+      "date": "2026-11-25",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3586838",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    }
+  },
+  "known_issues": {
+    "023908c94d3470a4": {
+      "tag": "利便性",
+      "report": "PC版を縦画面でプレイ中、決済画面ポップアップが見切れてしまう",
+      "status": "対応中",
+      "updated": "2026-10-07",
+      "state_hash": "20a9a8d55b4e65f1",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "05f76bf6f73110b5": {
+      "tag": "その他",
+      "report": "Pixelシリーズの端末でグラフィックが正常に表示されない",
+      "status": "対応中",
+      "updated": "2026-10-13",
+      "state_hash": "3dda50ed5553ad9a",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "13af189db602a1fd": {
+      "tag": "コンテンツとクエスト",
+      "report": "ネコ商人、任務掲示板の完了報告など複数の箇所でセリフが正常に表示されない問題",
+      "status": "完了",
+      "updated": "2026-11-11",
+      "state_hash": "2f0db151140f22fd",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "13b875786ef66026": {
+      "tag": "コンテンツとクエスト",
+      "report": "クエスト「霜ハーブ探し」においてティイのボイスが重なって再生される",
+      "status": "完了",
+      "updated": "2026-10-07",
+      "state_hash": "e1f4978f2326be43",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "17a67b14e2e4fa9c": {
+      "tag": "利便性",
+      "report": "バッグのフィルターで並び替え条件ボタンの表示位置が変動する",
+      "status": "完了",
+      "updated": "2026-10-07",
+      "state_hash": "ffe7b3117524abf1",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "19880fd039db686e": {
+      "tag": "クラスとスキル",
+      "report": "戦闘中のボーナス数値の小数点が表示されない問題",
+      "status": "完了",
+      "updated": "2026-11-06",
+      "state_hash": "071c7cbfc51b0cb7",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "1bef47bff287f3ff": {
+      "tag": "その他",
+      "report": "ダンバートン広場の一部エリアを通行できない問題",
+      "status": "完了",
+      "updated": "2026-11-11",
+      "state_hash": "9b143d880bdd3484",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "1c663215295d5019": {
+      "tag": "コンテンツとクエスト",
+      "report": "冒険者の準備力クエスト進行中、停止する場合がある",
+      "status": "対応中",
+      "updated": "2026-10-07",
+      "state_hash": "fe47d3cdf0cb4a92",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "1ead05ddac2d6d83": {
+      "tag": "コンテンツとクエスト",
+      "report": "ファンタジーライフチャレンジ＞マイホーム＞パーテーション製作を行っても達成状態にならない",
+      "status": "完了",
+      "updated": "2026-10-14",
+      "state_hash": "0c7f820ec6fcdd90",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "2cb6c9a36a7e6746": {
+      "tag": "コミュニティとギルド",
+      "report": "協力ミッションの？アイコンをタップしても反応しない",
+      "status": "完了",
+      "updated": "2026-10-14",
+      "state_hash": "876031adc995bae1",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "2fb79a021357ebe9": {
+      "tag": "その他",
+      "report": "キャッシュショップ内のパックポイント販売期間が誤っている問題",
+      "status": "完了",
+      "updated": "2026-11-18",
+      "state_hash": "31692651102bba3d",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "34a9fcf73caec9ec": {
+      "tag": "ファッション",
+      "report": "NPCから購入した指定染色アンプルの入手方法をタップしても入手方法リストがないと表示される",
+      "status": "完了",
+      "updated": "2026-10-07",
+      "state_hash": "0917deee6d3f2da4",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "40dd5bd800ddd119": {
+      "tag": "コンテンツとクエスト",
+      "report": "ミニゲーム「月夜の狼人間」で倒れているキャラクターの一部の髪型が表示されない",
+      "status": "対応中",
+      "updated": "2026-11-18",
+      "state_hash": "1b2ffb1da0751ee3",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "42194edfce0ec191": {
+      "tag": "利便性",
+      "report": "特定の比率でプレイ中、クーポンコード入力画面が見切れる",
+      "status": "完了",
+      "updated": "2026-11-12",
+      "state_hash": "911037fed02b2277",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "452900637e607357": {
+      "tag": "ファッション",
+      "report": "冒険者パスから獲得できるコスチュームが図鑑に表示されていない問題",
+      "status": "完了",
+      "updated": "2026-11-11",
+      "state_hash": "fadf16ad3c24632e",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "47f5138ef754bb55": {
+      "tag": "成長",
+      "report": "ヒント/ガイドの「10.宝石を装備に装着する」で表示されている宝石がゲーム内の宝石と異なる",
+      "status": "完了",
+      "updated": "2026-10-07",
+      "state_hash": "1bc7879df9487153",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "5055323909168c61": {
+      "tag": "コミュニティとギルド",
+      "report": "共同所有者がマイホーム滞在中、フレンドリストにマイホーム滞在中表示にならない",
+      "status": "対応中",
+      "updated": "2026-10-07",
+      "state_hash": "cbb936fe27e2f09c",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "5359883bbd6db3c6": {
+      "tag": "コミュニティとギルド",
+      "report": "チャットブロックしたギルドメンバーのチャットが表示される",
+      "status": "対応中",
+      "updated": "2026-10-07",
+      "state_hash": "973a6e27019fe283",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "5b7904d0391da0cd": {
+      "tag": "その他",
+      "report": "一部コードが表示されてしまっている問題",
+      "status": "対応中",
+      "updated": "2026-11-27",
+      "state_hash": "409a39744d868ee9",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "6b45db5d426173ff": {
+      "tag": "ショップ",
+      "report": "特定の画面サイズで利用時、キャッシュショップの購入確認画面が正しく表示されない場合がある問題",
+      "status": "対応中",
+      "updated": "2026-12-01",
+      "state_hash": "e5ef5488db565e7c",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "6ee043fb79991a93": {
+      "tag": "その他",
+      "report": "[その他]Mac環境でマビノギモバイルがプレイできない問題",
+      "status": "対応中",
+      "updated": "2026-11-18",
+      "state_hash": "5179abd2c5a5e804",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "7180b7f77f59dbe1": {
+      "tag": "その他",
+      "report": "ご近所リストのレイアウト表示が他のリストと異なる",
+      "status": "対応中",
+      "updated": "2026-10-09",
+      "state_hash": "6ce3b248f9392070",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "771668b7acd586d9": {
+      "tag": "コンテンツとクエスト",
+      "report": "レイド「グラスギブネン」で攻撃範囲が正常に表示されないことがある問題",
+      "status": "対応中",
+      "updated": "2026-11-11",
+      "state_hash": "d9ec590b399235b7",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "7ab11571a31bfe45": {
+      "tag": "その他",
+      "report": "一部韓国語が表示されている問題",
+      "status": "対応中",
+      "updated": "2026-11-11",
+      "state_hash": "af7ce1935d19c781",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "7bf1c5ed8ae1fc3a": {
+      "tag": "コンテンツとクエスト",
+      "report": "ロナ・パンの一部ボイスが表示されているセリフと異なる",
+      "status": "完了",
+      "updated": "2026-10-07",
+      "state_hash": "48e5b0d3855f3b48",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "7d9674868fe3f032": {
+      "tag": "コミュニティとギルド",
+      "report": "ギルドフラグのプレビューが見づらい",
+      "status": "対応中",
+      "updated": "2026-10-07",
+      "state_hash": "daa858dcf405dff5",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "810da6cd4c0f4bce": {
+      "tag": "クラスとスキル",
+      "report": "一部のクラスのスキルにおいて、アップデート前と異なる挙動の問題",
+      "status": "完了",
+      "updated": "2026-11-11",
+      "state_hash": "a9f3b0536fd19170",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "86302c5676471923": {
+      "tag": "コンテンツとクエスト",
+      "report": "ストーリースキップのポップアップ表示中に、ポップアップ以外のエリアをタップしたら閉じてしまった",
+      "status": "対応中",
+      "updated": "2026-10-07",
+      "state_hash": "0d54e1708a5196ab",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "91a6b5a50f3a4ca6": {
+      "tag": "その他",
+      "report": "アカウントログイン時に「Error401」が表示される場合がある問題",
+      "status": "完了",
+      "updated": "2026-11-11",
+      "state_hash": "bfa393e0b600ed7f",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "9654bd0bfe1e692d": {
+      "tag": "アイテム",
+      "report": "現在使用できないアイテムが入手できる問題",
+      "status": "完了",
+      "updated": "2026-11-25",
+      "state_hash": "7ce27a7bf5b1790e",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "a1b18adbf1bd1093": {
+      "tag": "利便性",
+      "report": "[撮影モード]＞[スタジオ]＞[武器を構える:戦闘]状態にすると矢が表示されない",
+      "status": "対応中",
+      "updated": "2026-10-07",
+      "state_hash": "10683f0eb73a877a",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "a3a0a961fbd0ed00": {
+      "tag": "利便性",
+      "report": "撮影モードの「召喚獣表示/非表示」が反映されない",
+      "status": "完了",
+      "updated": "2026-10-07",
+      "state_hash": "69c4d41475cbeda4",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "a7aa6471e41f78c1": {
+      "tag": "その他",
+      "report": "一部の画面で全角文字を正常に入力できない問題",
+      "status": "対応中",
+      "updated": "2026-10-23",
+      "state_hash": "4b6b348b7f2ce97c",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "a7c5c1fac2962187": {
+      "tag": "その他",
+      "report": "「Appleでサインイン」において、同一アカウントでスマートフォン版とPC版を相互にご利用いただけない問題",
+      "status": "完了",
+      "updated": "2026-10-21",
+      "state_hash": "55c6a2fefb8f6790",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "b6ece26de44a1786": {
+      "tag": "コンテンツとクエスト",
+      "report": "性能改善で「材料自動登録」を使用した際、画面が正常に表示されない場合がある問題",
+      "status": "完了",
+      "updated": "2026-11-11",
+      "state_hash": "64fa6a2b02dfc39b",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "bb8682c546e94c2f": {
+      "tag": "アイテム",
+      "report": "所持しているデコがキャッシュショップで未所持と表示される",
+      "status": "完了",
+      "updated": "2026-11-06",
+      "state_hash": "2f98859b94f3419d",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "bba034c549c1792c": {
+      "tag": "その他",
+      "report": "[製作]＞[デコ]画面で[未収集デコのみ表示]をオンにしても何も表示されない",
+      "status": "対応中",
+      "updated": "2026-10-07",
+      "state_hash": "9176d6b70efcf4c0",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "bf3978631deeea54": {
+      "tag": "その他",
+      "report": "ライフメンバーシップの特典説明で、専用アルバイトの追加頻度が誤って表示されている問題",
+      "status": "完了",
+      "updated": "2026-11-11",
+      "state_hash": "2fdf9f26005e602c",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "cd3ae2ab7b9a351d": {
+      "tag": "コンテンツとクエスト",
+      "report": "レイドの初回クエストにおいて、クエストの進行状況表示の一部が韓国語になる問題",
+      "status": "完了",
+      "updated": "2026-11-04",
+      "state_hash": "6cc780b1b3d4a20b",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "d6b1a7776ae19112": {
+      "tag": "アイテム",
+      "report": "図鑑内のユニーク装備の詳細画面にある[有効化情報]をタップしても反応しない",
+      "status": "対応中",
+      "updated": "2026-10-13",
+      "state_hash": "6d2c67964443cf72",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "daa7153268f4eeaf": {
+      "tag": "コンテンツとクエスト",
+      "report": "マスダンジョン内で移動可能エリア外が表示される場合がある",
+      "status": "完了",
+      "updated": "2026-10-21",
+      "state_hash": "8036a9694666a50b",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "de24b7c2b4ce9708": {
+      "tag": "ファッション",
+      "report": "サイレントプレッジウェアのイメージ画像およびアイコンと実際のアイテムではデザインが異なっている問題",
+      "status": "対応中",
+      "updated": "2026-11-27",
+      "state_hash": "e375370c20fb88bf",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "dea0c72cb2bee274": {
+      "tag": "ファッション",
+      "report": "一部エピックファッションアイテムの入手方法に誤りがある問題",
+      "status": "完了",
+      "updated": "2026-11-25",
+      "state_hash": "5c0676bacb6774e9",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "e7b75c7b8ed20100": {
+      "tag": "コンテンツとクエスト",
+      "report": "深部ダンジョンクリア時にレベルアップすると操作ができなくなる問題",
+      "status": "完了",
+      "updated": "2026-11-25",
+      "state_hash": "e7f3e4d4c7472fbc",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "eca853af3b152f2b": {
+      "tag": "コンテンツとクエスト",
+      "report": "[転職]資格の証明クエストでアランウェンと会話後に暗転し、アプリを再起動しても先に進むことができない",
+      "status": "対応中",
+      "updated": "2026-10-21",
+      "state_hash": "2a69306b24b6cfcb",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "f10ca696014d102f": {
+      "tag": "その他",
+      "report": "キャッシュショップの累積購入特典購入中にシステムエラーが発生した",
+      "status": "対応中",
+      "updated": "2026-10-08",
+      "state_hash": "9f87a6cff6721071",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "f3bce6afa4cd3a68": {
+      "tag": "ファッション",
+      "report": "「サプライズ風船ガム」を装備してもステラグラム上でガムが見えない",
+      "status": "完了",
+      "updated": "2026-11-25",
+      "state_hash": "6f8a036755d08629",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "f886e0fbaed6f70d": {
+      "tag": "アイテム",
+      "report": "デカ取引所可能アイコンが表示されない場合がある",
+      "status": "対応中",
+      "updated": "2026-10-07",
+      "state_hash": "2ed052f9bb6b691f",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "f90c998410d1312d": {
+      "tag": "コンテンツとクエスト",
+      "report": "女神の庭で「黒穴出現」クエスト選択時に進行中任務が放棄される場合がある問題",
+      "status": "完了",
+      "updated": "2026-11-25",
+      "state_hash": "f9cc86e4fcf4ac64",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "f9d203fca30328c2": {
+      "tag": "利便性",
+      "report": "自動で切り替わるテキストメッセージが早すぎて読めない",
+      "status": "対応中",
+      "updated": "2026-10-07",
+      "state_hash": "548ac4fc0a654fa2",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "fa03c0bc0eb8bb9f": {
+      "tag": "成長",
+      "report": "図鑑に入手できない装備が表示されている",
+      "status": "完了",
+      "updated": "2026-10-07",
+      "state_hash": "e3a11a45dc4530fe",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "fc66525e8f558bf3": {
+      "tag": "コンテンツとクエスト",
+      "report": "「○○」クエスト完了後、進行可能として表示されているクエストをクリアしてもコンテンツが利用できない",
+      "status": "完了",
+      "updated": "2026-10-07",
+      "state_hash": "0e64c75a42f97649",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "feff999f828197f8": {
+      "tag": "その他",
+      "report": "キャラクター名作成時、半角カタカナで入力しても全角カタカナになる",
+      "status": "完了",
+      "updated": "2026-10-07",
+      "state_hash": "b6a10760202815f2",
+      "version": 1,
+      "first_seen": "2026-12-07T10:13:43+09:00",
+      "last_changed": "2026-12-07T10:13:43+09:00"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+# OUTCOME（引き継ぎ記録）
+
+## 完了した作業
+- 2026-12-07: プロジェクト初期化（ドキュメント・環境変数テンプレート・.gitignore）
+- 2026-12-07: 公式サイト構造調査（curl で一覧4種・詳細2件・knownissues の2タブを取得して確認）
+- 2026-12-07: CLAUDE.md のベースURLを `https://mabinogimobile.nexon.co.jp` に修正、`git init`（main）
+- 2026-12-07: **Step 1 スクレイパー実装・動作確認完了**（`src/scraper.py`）
+  - 実サイトで notice 20件 / event 20件 / update 19件 / knownissues 20件を取得し、各カテゴリ1件の詳細（本文・画像・公開日時）も取得できた
+  - 実行: `.venv/Scripts/python -m src.scraper --details 1 --out tmp/scrape.json`
+- 2026-12-07: 一覧の2ページ目を確認（新しい順・重複なし）→ 記事は1ページ目巡回で十分と確定
+- 2026-12-07: **Step 2 完了**（既読管理・更新検知・版保存）
+  - 本番 `data/` に初回登録済み: notice 21 / event 27 / update 19 / knownissues 53（計120件、エラー0）。その後の再実行で 0件（変化なし）を確認
+  - `data/` のコピーで書き換えを偽装し、記事と knownissues（1ページ目・2ページ目の項目）の更新検知、v002 と .diff の生成、2回目に再通知されないことを確認
+  - 実行: `.venv/Scripts/python -m src.main`（`--dry-run` で保存なし、`--data-dir` で別ディレクトリ）
+
+## 変更したファイル
+- `todo.md`（新規）
+- `outcome.md`（新規）
+- `.env.example`（新規）
+- `.gitignore`（新規）
+- `CLAUDE.md`（ベースURL修正）
+- `requirements.txt`（新規）
+- `src/__init__.py`（新規・空）
+- `src/scraper.py`（新規。Step 2 で複数ページ取得 `max_pages` を追加）
+- `src/state.py` / `src/archive.py` / `src/tracker.py` / `src/main.py`（新規）
+- `data/notified.json` / `data/archive/`（初回登録の結果）
+
+## 前提条件
+- 目的: マビノギモバイル公式サイトのニュースを定期巡回し、新着を Discord へ通知する
+- Phase 1: GitHub Actions（cron）＋リポジトリ内 JSON で状態管理、Bot Token で送信、プライベートサーバーで検証
+- Phase 2: マルチサーバー・無料/有料プラン、必要に応じて VPS / Supabase へ移行
+- 環境変数: `DISCORD_BOT_TOKEN` / `DISCORD_CHANNEL_ID` / `OPENAI_API_KEY`
+- ベースURL: `https://mabinogimobile.nexon.co.jp`
+
+## 設計判断・メモ（重要）
+
+### 技術スタック（採用）
+- **Python 3.11+**（ローカルは 3.12.10）
+- **httpx + BeautifulSoup4（lxml）** で取得・解析。調査の結果、全ページがサーバー側で描画済みの静的HTMLで、JSで後から読み込まれるデータは無い → **Playwright は不要**（ブラウザ導入が不要になり、Actions が速く安定する）。サイトがJS描画に変わった場合のみ Playwright を予備手段として使う。
+- **Discord: REST API を直接呼び出す**（`POST https://discord.com/api/v10/channels/{id}/messages`、`Authorization: Bot <token>`）。discord.py は常時接続（Gateway）前提で単発バッチには重いため。Phase 2 でスラッシュコマンドを作る段階で discord.py を導入する。
+- **LLM: OpenAI SDK**（`openai`）。低コストモデルで構造化出力（JSON）を使う。
+
+### サイト構造（2026-12-07 時点）
+- robots.txt は無し（エラーページが返る）。User-Agent はブラウザ風でも一般的なBot名でも 200 が返る。
+- 一覧は1ページ20件。ページ送りは `?pageNo=2&blockStartNo=1&blockStartKey=...`（`a.c-pagination__next[href]` から次ページURLを取れる）。
+  - 2026-12-07 に確認: notice・event とも**掲載日の新しい順**に並び、2ページ目は1ページ目より古い記事だけで重複も無い（notice 2ページ目は1件、event は7件）。→ 新着は必ず1ページ目の先頭に出るので、定期巡回は1ページ目だけで足りる。
+  - 並びは掲載日順で、**記事ID順ではない**（event で 3564046 が 3571886 より前に並ぶ例あり）。新着判定は「ID が大きいか」ではなく「既読IDの集合に無いか」で行うこと。
+  - 実装済み: 初回だけ全ページを読んで既読登録する。1ページ目が全件未読なら最大5ページまで追加で読む。
+- `?headline=xxx` は絞り込み用。「全体」（パラメータ無し）にすべて含まれるので、巡回は**パラメータ無しの3一覧＋knownissues の計4リクエスト**で済む。カテゴリはタグ要素から取れる。
+
+| ページ | 一覧の要素 | 取れる項目 |
+|---|---|---|
+| `/news/notice` | `.c-news-list` | `.c-news-list__head-tag`（お知らせ/キャンペーン/メンテナンス情報）、`a.c-news-list__head-title[href=/news/notice/{id}]`、`.c-news-list__date`（YYYY.MM.DD） |
+| `/news/update` | `.c-news-list`（notice と同じ構造） | タグ: アップデート/ショップ |
+| `/news/event` | `a.c-event-list[href=/news/event/{id}]` | `.c-event-list__thumb img`（バナー画像）、`.c-event-list__head-tag`（実施中/終了）、`.c-event-list__head-title`、`.c-event-list__date` |
+| `/news/knownissues` | `.p-knownissues__list`（完了済みは `--done` クラスが付く） | `__list-tag`（カテゴリ）、`__list-report`（不具合内容）、`__list-answer-text`（回答）、`__list-status`（対応中/完了、`--1`/`--2`）、`__list-time`（最終更新日） |
+
+- event ページ上部の `.l-news__card .swiper` 内の `.c-notice-card` はピックアップのカルーセル。**一覧と重複する**ので無視する。
+- `knownissues?tab=knownIssuesDetails` はタブ無しと同じHTMLが返る（JSでの表示切替のみ）。1回の取得で足りる。
+- **knownissues には記事IDが無い** → `カテゴリ + 不具合内容` のハッシュをキーにし、`ステータス + 最終更新日` が変わったら「更新」として通知する方針。
+
+### 詳細ページ `/news/{category}/{id}`
+- `.l-detail__header-category` / `h2.l-detail__header-title` / `.l-detail__header-date`（`YYYY.MM.DD HH:MM`、日本時間）
+- 本文: `.l-detail__contents > div.notice`。中は `<p>` / `<h2 class="section-title">` / `<h3 class="middle-title">` / `<div class="notice-box">`（注意事項）/ `<strong>` などの素直なHTML。末尾に `<style>` があるので除去する。
+- 画像: `https://dszw1qtcnsa5e.cloudfront.net/community/YYYYMMDD/{uuid}/xxx.png`。全記事共通の `header.png` / `footer.png` は除外する。
+- og:image は全記事共通の汎用画像なので使えない → 本文1枚目のバナー画像（event は一覧のサムネ）を Embed のメイン画像にする。
+- og:description も汎用文言なので使えない。
+
+### 新着判定の注意
+- 記事IDは数値で、新しいほど大きい傾向。ただし判定は「既読IDの集合に無いか」で行う（並び順に依存しない）。
+- メンテナンス記事などはタイトルに「[完了]」「(11月25日13:00更新)」が付き、**IDは同じまま内容が更新される**。→ ユーザー判断で**再通知する**。
+
+### scraper.py の設計
+- 公開API: `SiteClient`（ウェイト1.5秒・最大3回リトライ・5xx/429のみ再試行）、`fetch_list(client, category)`、`fetch_detail(client, category, id)`、`fetch_known_issues(client)`。HTMLを受け取る `parse_*` 関数を分けてあるので、ネットに出ずにテストできる。
+- データ: `ListItem` / `ArticleDetail` / `KnownIssue`（dataclass）。`ArticleDetail` は Discord 用の `body_text` と、LLM に渡す元の `body_html` の両方を持つ。
+- **0件抽出は例外にする**（サイト構造が変わったときに「新着なし」と見分けがつかなくなるのを防ぐ）。main 側で捕まえて Discord かログで知らせる想定。
+- 本文の整形ルール: h2 → `**■ 見出し**`、h3 → `**見出し**`、strong → `**…**`、li → `・…`（中身が ■※▼ 等で始まる場合は記号を重ねない）、表 → `セル | セル`、リンク → `[文字](URL)`、`display:none` の要素は除外。
+  - Discord の Embed で見出し記法（`#`）が使えるかは不確かなため、太字で代用している。
+- knownissues: `key = sha1(カテゴリ, 不具合内容)`、`state_hash = sha1(ステータス, 最終更新日, 回答)`。key が新しければ「新規」、state_hash が変われば「更新」として扱う予定。
+- 本文の長さの実例: メンテナンス記事は約1,400字、イベント記事は約700字。Embed description の上限（4096字）に収まることが多いが、大型アップデート記事は超える可能性があるので Step 3 で分割処理を入れる。
+
+### Step 2: 既読管理・更新検知・版保存の設計
+- モジュール分担: `tracker.collect()` が変化の一覧（`Change`）を返し、`main` が通知して、成功したものだけ `apply_change()` で版保存と状態に反映する。
+  - **通知に失敗したら版も状態も書かない** → 次回同じ差分で再通知できる。そのために archive は「prepare（計算のみ）→ commit（書き込み）」の二段階にしている。
+- 更新の判定:
+  - 記事は**一覧のタイトルが変わったら「更新」**とする。一覧だけで判定でき、毎回全記事の詳細を読まずに済む。公式は更新時にタイトルを書き換える運用なので、これで拾える。
+  - タイトルを変えずに本文だけ直した場合は検知できない。必要になったら「直近N日の記事は数時間おきに詳細も読んで本文を比べる」処理を足す。
+  - タグだけの変化（event の 実施中 → 終了）は通知せず、状態だけ書き換える。
+  - knownissues は `state_hash`（ステータス＋最終更新日＋回答）が変わったら「更新」。**並びが日付順ではない**（1ページ目に完了 11/11 → 11/06 → 11/25 の順で並ぶ）ため、毎回全ページ（現在3ページ）を読む。
+- 初期化はカテゴリ単位（`initialized` 配列）。一覧の取得に失敗したカテゴリは初期化済みにしない。初期化前のカテゴリが通常モードで動いて、過去記事を大量に通知するのを防ぐため。
+- 版保存 `data/archive/{category}/{id}/`（knownissues は `knownissues/{key}/`）:
+  - `vNNN_YYYYMMDD-HHMM.md`（メタ情報＋整形済み本文）、`.html`（元の本文HTML。knownissues には無い）、`.diff`（前の版との unified diff。v002 以降）
+  - 差分を比べるときは「取得日時」の行を除く。内容が同じなら新しい版は作らない。
+  - 容量は初回登録で約1MB（update が一番大きく約330KB）。月数十記事なら Git 管理で問題ない。大きくなったら HTML を gzip にするか、古い版を別ブランチへ逃がす。
+- 状態ファイルは一時ファイルに書いてから置き換えるので、途中で落ちても JSON が壊れない。
+- Phase 2 で DB へ移すときは、`State` と `Archive` を同じ操作を持つ実装に差し替える（例: Archive → Supabase Storage、State → テーブル）。
