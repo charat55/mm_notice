@@ -2,9 +2,11 @@ name: notify
 
 on:
   schedule:
-    # 15分ごと（UTC）。GitHub 側の混雑で数分〜十数分遅れることがある
-    - cron: "*/15 * * * *"
-  workflow_dispatch: # Actions 画面の「Run workflow」から手動実行できる
+    # 予備の1時間おき（UTC）。GitHub の定期実行は遅れたり飛ばされたりする（2026-12-07〜08 は約12時間動かなかった）
+    - cron: "7 * * * *"
+  # ふだんは、マビモバ ツール集の Worker（mabimoba-deadlines）が15分おきにここを呼んで起動する（2026-12-08〜）。
+  # Actions 画面の「Run workflow」からも手動実行できる
+  workflow_dispatch:
 
 permissions:
   contents: write # data/ をコミットして戻すため
