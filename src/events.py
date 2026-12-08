@@ -1,6 +1,8 @@
 """「現在有効なイベント一覧」を作る（Bot 側で1つだけ持つ一覧）。
 
-各記事の最新の抽出結果（.analysis.json）から、期間の終了がまだ来ていないものを集める。
+期間は、マビモバ ツール集の Worker（mabimoba-deadlines）が LLM で抜き出したものを、合言葉付きで受け取る
+（2026-12-08〜。LLM の出力を公開リポジトリに残さないため、Bot では LLM を使わない）。
+受け取った期間のうち、Bot が記録している記事で、終了がまだ来ていないものを集める。
 巡回のたびに作り直して data/events.json に書き出し、各サーバーへの反映（discord_events.py）の元データにする。
 複数サーバーに導入されても、この一覧は1回だけ作る。
 """
@@ -13,7 +15,9 @@ from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 
-from .analyzer import format_extraction, load_markdown
+import httpx
+
+from .analyzer import load_markdown
 from .archive import Archive
 from .scraper import BASE_URL, JST
 from .state import State
@@ -56,22 +60,45 @@ def parse_period(value: str | None, *, is_end: bool) -> datetime | None:
         return None
 
 
-def build_active_events(state: State, archive: Archive, now: datetime) -> list[ActiveEvent]:
+def fetch_periods(url: str, token: str, timeout: float = 30.0) -> tuple[list[dict], set[str]]:
+    """Worker から記事ごとの期間を受け取る。([{key, start, end, ...}], 抽出を終えた記事のキー)。失敗したら例外。"""
+    res = httpx.get(url, headers={"Authorization": f"Bearer {token}"}, timeout=timeout)
+    res.raise_for_status()
+    data = res.json()
+    events, analyzed = data.get("events"), data.get("analyzed")
+    if not isinstance(events, list) or not isinstance(analyzed, list):
+        raise RuntimeError("期間の一覧の形式が想定と違います")
+    return events, set(analyzed)
+
+
+def carry_over(events: list[ActiveEvent], previous_path: Path, analyzed: set[str], now: datetime) -> list[ActiveEvent]:
+    """Worker がまだ抽出していない記事は、前回の一覧の期間のまま残す（取り込みの途中でサーバーイベントを消さないため）。"""
+    if not previous_path.exists():
+        return events
+    have = {e.key for e in events}
+    kept = list(events)
+    for d in json.loads(previous_path.read_text(encoding="utf-8")):
+        if d["key"] in have or d["key"] in analyzed:
+            continue
+        end = datetime.fromisoformat(d["end"])
+        if end > now:
+            kept.append(ActiveEvent(**{**d, "summary": None}))  # 昔の LLM の要約は書き戻さない
+    kept.sort(key=lambda e: (e.end, e.start, e.key))
+    return kept
+
+
+def build_active_events(state: State, archive: Archive, now: datetime, periods: list[dict]) -> list[ActiveEvent]:
     events: list[ActiveEvent] = []
-    for key, rec in state.articles.items():
+    for p in periods:
+        key = p.get("key", "")
         category, _, article_id = key.partition(":")
-        if category not in EVENT_CATEGORIES:
-            continue
-        analysis = archive.latest_analysis(category, article_id)
-        if not analysis or analysis.get("skipped_reason"):
-            continue
-        result = analysis.get("result") or {}
-        if not result.get("actionable"):
-            continue
-        end = parse_period(result.get("period_end"), is_end=True)
+        rec = state.articles.get(key)
+        if category not in EVENT_CATEGORIES or rec is None:
+            continue  # Bot がまだ記録していない記事は、次の回に回す
+        end = parse_period(p.get("end"), is_end=True)
         if end is None or end <= now:
-            continue  # 終了日時が無い・終わったものは載せない
-        start = parse_period(result.get("period_start"), is_end=False)
+            continue
+        start = parse_period(p.get("start"), is_end=False)
         if start is None or start > end:
             start = _published_at(archive, category, article_id) or now
         events.append(
@@ -83,7 +110,7 @@ def build_active_events(state: State, archive: Archive, now: datetime) -> list[A
                 url=rec.get("url") or f"{BASE_URL}/news/{category}/{article_id}",
                 start=start.isoformat(),
                 end=end.isoformat(),
-                summary=format_extraction(result),
+                summary=None,  # 要約は載せない（詳細は公式記事へのリンク）
                 image_url=rec.get("thumbnail") or _first_image(archive, category, article_id),
             )
         )

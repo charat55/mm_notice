@@ -23,7 +23,7 @@ from dotenv import load_dotenv
 from . import analyzer as analyzer_mod
 from .archive import Archive
 from .discord_events import EventStore, sync_scheduled_events
-from .events import build_active_events, write_events_json
+from .events import build_active_events, carry_over, fetch_periods, write_events_json
 from .notifier import DiscordNotifier
 from .scraper import JST, SiteClient
 from .state import State
@@ -72,25 +72,7 @@ def make_notifier(console: bool, dry_run: bool):
     return DiscordNotifier(token, channel_id)
 
 
-def analyze_changes(changes: list[Change], analyzer) -> None:
-    """記事の変化に LLM の抽出結果を付ける。失敗しても通知は続ける（抽出なしで送る）。"""
-    for ch in changes:
-        d = ch.detail
-        if d is None:  # knownissues は対象外
-            continue
-        word = analyzer_mod.excluded_keyword(d.title, d.body_text)
-        if word:
-            # 注意喚起・規約系はルールで確実に外す（LLM に送らないので料金もかからない）
-            log.info("要約の対象外（語句「%s」を含む）: %s %s", word, ch.state_key, d.title)
-            ch.snapshot.analysis = analyzer_mod.skipped_result(f"keyword:{word}")
-            continue
-        try:
-            ch.snapshot.analysis = analyzer.analyze(d.title, d.category, d.tag, d.published_at, d.body_text)
-        except Exception as e:
-            log.warning("LLM 抽出に失敗（抽出なしで通知します）: %s: %s", ch.state_key, e)
-
-
-def run(data_dir: Path, dry_run: bool, console: bool = False, analyze: bool = True) -> int:
+def run(data_dir: Path, dry_run: bool, console: bool = False) -> int:
     state = State.load(data_dir / "notified.json")
     archive = Archive(data_dir / "archive")
     # 通知先の設定ミスは巡回前に気付けるよう、先に接続確認する
@@ -98,10 +80,7 @@ def run(data_dir: Path, dry_run: bool, console: bool = False, analyze: bool = Tr
     try:
         with SiteClient() as client:
             result = collect(client, state, archive)
-        # dry-run では API 料金がかからないよう抽出しない
-        analyzer = analyzer_mod.from_env() if (analyze and not dry_run) else None
-        if analyzer is not None and result.changes:
-            analyze_changes(result.changes, analyzer)
+        # LLM による抽出は 2026-12-08 にマビモバ ツール集の Worker へ移した（ここでは行わない）
         code = _deliver(state, archive, notifier, result, dry_run)
         if not update_events(data_dir, state, archive, notifier, dry_run):
             code = 1
@@ -113,7 +92,19 @@ def run(data_dir: Path, dry_run: bool, console: bool = False, analyze: bool = Tr
 def update_events(data_dir: Path, state: State, archive: Archive, notifier, dry_run: bool) -> bool:
     """「現在有効なイベント一覧」を作り直し、Discord のサーバーイベントへ反映する。成功なら True。"""
     now = datetime.now(JST)
-    events = build_active_events(state, archive, now)
+    url = os.environ.get("DEADLINES_URL", "").strip()
+    token = os.environ.get("DEADLINES_TOKEN", "").strip()
+    if not url or not token:
+        log.warning("DEADLINES_URL / DEADLINES_TOKEN が未設定のため、サーバーイベントは更新しません")
+        return True
+    try:
+        periods, analyzed = fetch_periods(url, token)
+    except Exception as e:
+        # 受け取れなかった回は、今あるサーバーイベントを消さないよう何もしない
+        log.warning("期間を受け取れませんでした（サーバーイベントはそのまま）: %s", e)
+        return True
+    events = build_active_events(state, archive, now, periods)
+    events = carry_over(events, data_dir / "events.json", analyzed, now)
     log.info("現在有効なイベント: %d 件", len(events))
     if dry_run:
         return True
@@ -184,7 +175,6 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="表示のみで data/ に書き込まない")
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--console", action="store_true", help="Discord に送らず標準出力に表示（状態は保存する）")
-    parser.add_argument("--no-analyze", action="store_true", help="LLM による抽出を行わない")
     args = parser.parse_args(argv)
     load_dotenv()  # ローカルでは .env、GitHub Actions では環境変数（Secrets）から読む
 
@@ -194,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     for name in ("httpx", "httpx2", "openai"):
         logging.getLogger(name).setLevel(logging.WARNING)  # リクエスト毎のログは抑える
-    return run(args.data_dir, args.dry_run, args.console, analyze=not args.no_analyze)
+    return run(args.data_dir, args.dry_run, args.console)
 
 
 if __name__ == "__main__":

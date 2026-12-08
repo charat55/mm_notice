@@ -36,7 +36,9 @@ jobs:
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          # サーバーイベントの期間はマビモバ ツール集の Worker から受け取る（LLM はここでは使わない）
+          DEADLINES_URL: ${{ secrets.DEADLINES_URL }}
+          DEADLINES_TOKEN: ${{ secrets.DEADLINES_TOKEN }}
           PYTHONUNBUFFERED: "1"
         run: python -m src.main
 
