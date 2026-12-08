@@ -128,7 +128,7 @@ def update_events(data_dir: Path, state: State, archive: Archive, notifier, dry_
 
 def _deliver(state: State, archive: Archive, notifier, result, dry_run: bool) -> int:
 
-    failed_categories = {e.split(":", 1)[0] for e in result.errors}
+    failed_categories = {e.split(":", 1)[0] for e in result.errors} | set(result.skipped)
 
     # 初回登録（通知しない）
     if result.seeded:
@@ -167,6 +167,8 @@ def _deliver(state: State, archive: Archive, notifier, result, dry_run: bool) ->
     )
     for e in result.errors:
         log.error("  %s", e)
+    if result.skipped:
+        log.warning("  メンテナンス中のため見送り: %s", ", ".join(result.skipped))
     return 1 if (result.errors or notify_errors) else 0
 
 

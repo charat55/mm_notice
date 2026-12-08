@@ -32,6 +32,7 @@ from .scraper import (
     KnownIssue,
     ListItem,
     SiteClient,
+    SiteUnavailable,
     fetch_detail,
     fetch_known_issues,
     fetch_list,
@@ -68,6 +69,8 @@ class TrackResult:
     changes: list[Change] = field(default_factory=list)  # 通知対象
     seeded: list[Change] = field(default_factory=list)  # 初回登録（通知しない）
     errors: list[str] = field(default_factory=list)
+    # 公式サイトのメンテナンス中で見送ったカテゴリ（エラーにはしない・初期化済みにもしない）
+    skipped: list[str] = field(default_factory=list)
 
 
 def apply_change(state: State, archive: Archive, change: Change) -> None:
@@ -80,18 +83,21 @@ def collect(client: SiteClient, state: State, archive: Archive) -> TrackResult:
     result = TrackResult()
     fetched_at = now_jst()
 
-    for category in ARTICLE_CATEGORIES:
+    categories = (*ARTICLE_CATEGORIES, KNOWN_ISSUES)
+    for i, category in enumerate(categories):
         try:
-            _collect_articles(client, state, archive, category, fetched_at, result)
+            if category == KNOWN_ISSUES:
+                _collect_known_issues(client, state, archive, fetched_at, result)
+            else:
+                _collect_articles(client, state, archive, category, fetched_at, result)
+        except SiteUnavailable as e:
+            # メンテナンス中は全ページが同じ告知ページになるので、残りも読まずに次回へ回す
+            log.warning("%s（今回の巡回は見送ります）", e)
+            result.skipped.extend(categories[i:])
+            break
         except Exception as e:  # 1カテゴリの失敗で全体を止めない
             log.exception("%s の取得に失敗", category)
             result.errors.append(f"{category}: {e}")
-
-    try:
-        _collect_known_issues(client, state, archive, fetched_at, result)
-    except Exception as e:
-        log.exception("knownissues の取得に失敗")
-        result.errors.append(f"{KNOWN_ISSUES}: {e}")
 
     return result
 

@@ -90,6 +90,10 @@ class KnownIssue:
 # --------------------------------------------------------------------------
 # HTTP
 # --------------------------------------------------------------------------
+class SiteUnavailable(RuntimeError):
+    """公式サイトが 503 を返した（メンテナンス中は全ページが告知ページになり 503 が返る）。"""
+
+
 class SiteClient:
     """ウェイト・リトライ付きの簡易クライアント。"""
 
@@ -124,6 +128,9 @@ class SiteClient:
                 if status is not None and 400 <= status < 500 and status != 429:
                     break  # 404 などはリトライしない
                 time.sleep(2**attempt)
+        status = getattr(getattr(last_error, "response", None), "status_code", None)
+        if status == 503:
+            raise SiteUnavailable(f"公式サイトがメンテナンス中（HTTP 503）: {url}")
         raise RuntimeError(f"取得失敗: {url} ({last_error})")
 
     def close(self) -> None:
