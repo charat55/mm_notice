@@ -199,13 +199,16 @@
     },
     "event:3586823": {
       "title": "閃光の主",
-      "tag": "実施中",
+      "tag": "終了",
       "date": "2026-11-25",
       "url": "https://mabinogimobile.nexon.co.jp/news/event/3586823",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00",
-      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261124/2bc58445-d3e2-4653-bf4d-af64ad90fed3/bnrmm20261125hunt770x280event.png"
+      "last_changed": "2026-12-09T11:01:33+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261124/2bc58445-d3e2-4653-bf4d-af64ad90fed3/bnrmm20261125hunt770x280event.png",
+      "threads": {
+        "1579388627765694544": "1580042098588258486"
+      }
     },
     "event:3586824": {
       "title": "荒野を切り拓こう",
@@ -219,13 +222,16 @@
     },
     "event:3586825": {
       "title": "冒険者ギルドの補給商店",
-      "tag": "実施中",
+      "tag": "終了",
       "date": "2026-11-25",
       "url": "https://mabinogimobile.nexon.co.jp/news/event/3586825",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00",
-      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261124/8ec0c467-68f0-4a9c-a1a6-a141cf3f45ef/bnrmm20261125SupplyShop770x280event.png"
+      "last_changed": "2026-12-09T11:01:33+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261124/8ec0c467-68f0-4a9c-a1a6-a141cf3f45ef/bnrmm20261125SupplyShop770x280event.png",
+      "threads": {
+        "1579388627765694544": "1580042106980798638"
+      }
     },
     "event:3586826": {
       "title": "緑の畑へようこそ",
@@ -276,6 +282,32 @@
       "first_seen": "2026-12-07T10:13:43+09:00",
       "last_changed": "2026-12-07T10:13:43+09:00",
       "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261204/d77871e5-5b73-426c-a304-b17e43e67a6f/bnrmm20261202WhispterPhantom770x280event.png"
+    },
+    "event:3599031": {
+      "title": "情熱のエリン冒険ミッション！",
+      "tag": "実施中",
+      "date": "2026-12-09",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3599031",
+      "version": 1,
+      "first_seen": "2026-12-09T11:01:33+09:00",
+      "last_changed": "2026-12-09T11:01:33+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261208/6513f8b6-2e0d-4f38-baa8-5f8c093d1835/bnrmm20261209ErinMissiof770x280event.png",
+      "threads": {
+        "1579388627765694544": "1580042115059023939"
+      }
+    },
+    "event:3599034": {
+      "title": "ネコ商人の特別販売だニャン！",
+      "tag": "実施中",
+      "date": "2026-12-09",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3599034",
+      "version": 1,
+      "first_seen": "2026-12-09T11:01:33+09:00",
+      "last_changed": "2026-12-09T11:01:33+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261208/4d7c0c28-dfd4-4be9-996a-88c286bbf57b/bnrmm20261209SpecialSale770x280event.png",
+      "threads": {
+        "1579388627765694544": "1580042119559643250"
+      }
     },
     "notice:3559212": {
       "title": "端末登録のご案内",
@@ -467,13 +499,13 @@
       "last_changed": "2026-12-07T10:13:43+09:00"
     },
     "notice:3598794": {
-      "title": "12月9日(水)メンテナンスのお知らせ",
+      "title": "[完了]12月9日(水)メンテナンスのお知らせ(12月9日11:00更新)",
       "tag": "お知らせ",
       "date": "2026-12-08",
       "url": "https://mabinogimobile.nexon.co.jp/news/notice/3598794",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-08T15:01:29+09:00",
-      "last_changed": "2026-12-08T15:01:29+09:00",
+      "last_changed": "2026-12-09T11:01:33+09:00",
       "threads": {
         "1579388627765694544": "1579740087179280418"
       }
@@ -645,9 +677,24 @@
       "tag": "ショップ",
       "date": "2026-11-25",
       "url": "https://mabinogimobile.nexon.co.jp/news/update/3586838",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00"
+      "last_changed": "2026-12-09T11:01:33+09:00",
+      "threads": {
+        "1579388627765694544": "1580042124077043904"
+      }
+    },
+    "update:3599047": {
+      "title": "12月9日(水)アップデートのお知らせ",
+      "tag": "アップデート",
+      "date": "2026-12-09",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3599047",
+      "version": 1,
+      "first_seen": "2026-12-09T11:01:33+09:00",
+      "last_changed": "2026-12-09T11:01:33+09:00",
+      "threads": {
+        "1579388627765694544": "1580042136458629193"
+      }
     }
   },
   "known_issues": {
@@ -834,12 +881,15 @@
     "5b7904d0391da0cd": {
       "tag": "その他",
       "report": "一部コードが表示されてしまっている問題",
-      "status": "対応中",
-      "updated": "2026-11-27",
-      "state_hash": "409a39744d868ee9",
-      "version": 1,
+      "status": "完了",
+      "updated": "2026-12-09",
+      "state_hash": "a9d29df44845bb47",
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00"
+      "last_changed": "2026-12-09T11:01:33+09:00",
+      "threads": {
+        "1579388627765694544": "1580042148894736497"
+      }
     },
     "6b45db5d426173ff": {
       "tag": "ショップ",
@@ -1064,12 +1114,15 @@
     "de24b7c2b4ce9708": {
       "tag": "ファッション",
       "report": "サイレントプレッジウェアのイメージ画像およびアイコンと実際のアイテムではデザインが異なっている問題",
-      "status": "対応中",
-      "updated": "2026-11-27",
-      "state_hash": "e375370c20fb88bf",
-      "version": 1,
+      "status": "完了",
+      "updated": "2026-12-09",
+      "state_hash": "a9d29df44845bb47",
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00"
+      "last_changed": "2026-12-09T11:01:33+09:00",
+      "threads": {
+        "1579388627765694544": "1580042141181153482"
+      }
     },
     "dea0c72cb2bee274": {
       "tag": "ファッション",
