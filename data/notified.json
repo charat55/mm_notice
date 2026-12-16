@@ -109,13 +109,16 @@
     },
     "event:3564046": {
       "title": "【推しの子】×マビノギモバイル コラボイベント",
-      "tag": "実施中",
+      "tag": "終了",
       "date": "2026-11-04",
       "url": "https://mabinogimobile.nexon.co.jp/news/event/3564046",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00",
-      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261104/9ef1e447-7525-4cd7-a3f8-0f75523c6866/1.png"
+      "last_changed": "2026-12-16T13:01:16+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261104/9ef1e447-7525-4cd7-a3f8-0f75523c6866/1.png",
+      "threads": {
+        "1579388627765694544": "1582608940666191985"
+      }
     },
     "event:3567322": {
       "title": "怪盗と番人",
@@ -179,13 +182,16 @@
     },
     "event:3575409": {
       "title": "狩り場を支配する者たち",
-      "tag": "実施中",
+      "tag": "終了",
       "date": "2026-11-11",
       "url": "https://mabinogimobile.nexon.co.jp/news/event/3575409",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00",
-      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261110/7478fc6f-7fed-4c5a-a444-d584d3c6593b/bnrmm20261111hunt770x280event.png"
+      "last_changed": "2026-12-16T13:01:16+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261110/7478fc6f-7fed-4c5a-a444-d584d3c6593b/bnrmm20261111hunt770x280event.png",
+      "threads": {
+        "1579388627765694544": "1582608956352630805"
+      }
     },
     "event:3575411": {
       "title": "荒野にチェックイン！",
@@ -212,13 +218,16 @@
     },
     "event:3586824": {
       "title": "荒野を切り拓こう",
-      "tag": "実施中",
+      "tag": "終了",
       "date": "2026-11-25",
       "url": "https://mabinogimobile.nexon.co.jp/news/event/3586824",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00",
-      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261124/c3c2cbae-a239-466c-a938-afac6d7b14e5/bnrmm20261125Wilderness770x280event.png"
+      "last_changed": "2026-12-16T13:01:16+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261124/c3c2cbae-a239-466c-a938-afac6d7b14e5/bnrmm20261125Wilderness770x280event.png",
+      "threads": {
+        "1579388627765694544": "1582608964783186101"
+      }
     },
     "event:3586825": {
       "title": "冒険者ギルドの補給商店",
@@ -235,13 +244,16 @@
     },
     "event:3586826": {
       "title": "緑の畑へようこそ",
-      "tag": "実施中",
+      "tag": "終了",
       "date": "2026-11-25",
       "url": "https://mabinogimobile.nexon.co.jp/news/event/3586826",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00",
-      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261124/d9fcd4c0-152a-4165-af48-260d179cc814/bnrmm20261125GrennField770x280event.png"
+      "last_changed": "2026-12-16T13:01:16+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261124/d9fcd4c0-152a-4165-af48-260d179cc814/bnrmm20261125GrennField770x280event.png",
+      "threads": {
+        "1579388627765694544": "1582608973209800807"
+      }
     },
     "event:3592461": {
       "title": "一緒に遊ぼ！フレンド招待イベント",
@@ -255,13 +267,16 @@
     },
     "event:3592468": {
       "title": "勤勉な冒険者の備え",
-      "tag": "実施中",
+      "tag": "終了",
       "date": "2026-12-02",
       "url": "https://mabinogimobile.nexon.co.jp/news/event/3592468",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00",
-      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261130/9a2201b7-3d02-4ee2-bb78-fad1f43be249/bnrmm20261202AdventSupplies770x280event.png"
+      "last_changed": "2026-12-16T13:01:16+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261130/9a2201b7-3d02-4ee2-bb78-fad1f43be249/bnrmm20261202AdventSupplies770x280event.png",
+      "threads": {
+        "1579388627765694544": "1582608981812183091"
+      }
     },
     "event:3592493": {
       "title": "作って、集めて、飾ろう！",
@@ -709,13 +724,13 @@
       "last_changed": "2026-12-07T10:13:43+09:00"
     },
     "update:3586838": {
-      "title": "11月25日(水)ファッションラッキーボックス＆ペットラッキーボックス！ (11月27日14:30更新)",
+      "title": "11月25日(水)ファッションラッキーボックス＆ペットラッキーボックス！ (12月16日 13:00更新)",
       "tag": "ショップ",
       "date": "2026-11-25",
       "url": "https://mabinogimobile.nexon.co.jp/news/update/3586838",
-      "version": 2,
+      "version": 3,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-09T11:01:33+09:00",
+      "last_changed": "2026-12-16T13:01:16+09:00",
       "threads": {
         "1579388627765694544": "1580042124077043904"
       }
@@ -857,12 +872,15 @@
     "40dd5bd800ddd119": {
       "tag": "コンテンツとクエスト",
       "report": "ミニゲーム「月夜の狼人間」で倒れているキャラクターの一部の髪型が表示されない",
-      "status": "対応中",
-      "updated": "2026-11-18",
-      "state_hash": "1b2ffb1da0751ee3",
-      "version": 1,
+      "status": "完了",
+      "updated": "2026-12-16",
+      "state_hash": "4ff8c60f35c3ebc7",
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00"
+      "last_changed": "2026-12-16T13:01:16+09:00",
+      "threads": {
+        "1579388627765694544": "1582609011013058582"
+      }
     },
     "42194edfce0ec191": {
       "tag": "利便性",
@@ -940,12 +958,15 @@
     "6ee043fb79991a93": {
       "tag": "その他",
       "report": "[その他]Mac環境でマビノギモバイルがプレイできない問題",
-      "status": "対応中",
-      "updated": "2026-11-18",
-      "state_hash": "5179abd2c5a5e804",
-      "version": 1,
+      "status": "完了",
+      "updated": "2026-12-16",
+      "state_hash": "5be2433d2153cf44",
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00"
+      "last_changed": "2026-12-16T13:01:16+09:00",
+      "threads": {
+        "1579388627765694544": "1582609019262996611"
+      }
     },
     "7180b7f77f59dbe1": {
       "tag": "その他",
@@ -960,22 +981,28 @@
     "771668b7acd586d9": {
       "tag": "コンテンツとクエスト",
       "report": "レイド「グラスギブネン」で攻撃範囲が正常に表示されないことがある問題",
-      "status": "対応中",
-      "updated": "2026-11-11",
-      "state_hash": "d9ec590b399235b7",
-      "version": 1,
+      "status": "完了",
+      "updated": "2026-12-16",
+      "state_hash": "47ff438b1890894c",
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00"
+      "last_changed": "2026-12-16T13:01:16+09:00",
+      "threads": {
+        "1579388627765694544": "1582609002741895280"
+      }
     },
     "7ab11571a31bfe45": {
       "tag": "その他",
       "report": "一部韓国語が表示されている問題",
-      "status": "対応中",
-      "updated": "2026-11-11",
-      "state_hash": "af7ce1935d19c781",
-      "version": 1,
+      "status": "完了",
+      "updated": "2026-12-16",
+      "state_hash": "ea716692a9a0a444",
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00"
+      "last_changed": "2026-12-16T13:01:16+09:00",
+      "threads": {
+        "1579388627765694544": "1582608994168733708"
+      }
     },
     "7bf1c5ed8ae1fc3a": {
       "tag": "コンテンツとクエスト",
@@ -1077,6 +1104,19 @@
       "first_seen": "2026-12-07T10:13:43+09:00",
       "last_changed": "2026-12-07T10:13:43+09:00"
     },
+    "a9cad1f805ed689c": {
+      "tag": "コンテンツとクエスト",
+      "report": "雪だるま作りイベントにおいて、雪だるま完成時の演出テキストが見えにくい問題",
+      "status": "対応中",
+      "updated": "2026-12-16",
+      "state_hash": "8d695f0d82ca5763",
+      "version": 1,
+      "first_seen": "2026-12-16T13:01:16+09:00",
+      "last_changed": "2026-12-16T13:01:16+09:00",
+      "threads": {
+        "1579388627765694544": "1582609031925858385"
+      }
+    },
     "b6ece26de44a1786": {
       "tag": "コンテンツとクエスト",
       "report": "性能改善で「材料自動登録」を使用した際、画面が正常に表示されない場合がある問題",
@@ -1126,6 +1166,19 @@
       "version": 1,
       "first_seen": "2026-12-07T10:13:43+09:00",
       "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "ceb6966ba9f3ff8f": {
+      "tag": "コンテンツとクエスト",
+      "report": "雪だるま作りイベントにおいて、エリア移動が発生しない場面で、次のエリアへの移動を案内するメッセージが表示される問題",
+      "status": "対応中",
+      "updated": "2026-12-16",
+      "state_hash": "8d695f0d82ca5763",
+      "version": 1,
+      "first_seen": "2026-12-16T13:01:16+09:00",
+      "last_changed": "2026-12-16T13:01:16+09:00",
+      "threads": {
+        "1579388627765694544": "1582609027706396774"
+      }
     },
     "d6b1a7776ae19112": {
       "tag": "アイテム",
