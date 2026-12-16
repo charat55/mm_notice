@@ -22,6 +22,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          # 起動した時点のコミットではなく、動き出した時点の最新を読む。
+          # 待っている間に前の実行が data/ を書き戻していると、古い記録のまま同じ記事を投稿し直してしまう（2026-12-16 に2重投稿）
+          ref: main
 
       - uses: actions/setup-python@v6
         with:
