@@ -324,6 +324,58 @@
         "1579388627765694544": "1580042119559643250"
       }
     },
+    "event:3605676": {
+      "title": "[冬祭り]冬の妖精…じゃない",
+      "tag": "実施中",
+      "date": "2026-12-16",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3605676",
+      "version": 1,
+      "first_seen": "2026-12-16T13:15:46+09:00",
+      "last_changed": "2026-12-16T13:15:46+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261215/c0505c38-2aa1-43b6-8281-98f0a834d051/bnrmm20261216NotFairy770x280event.png",
+      "threads": {
+        "1579388627765694544": "1582612591031619637"
+      }
+    },
+    "event:3605677": {
+      "title": "[冬祭り]ミッションイベント",
+      "tag": "実施中",
+      "date": "2026-12-16",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3605677",
+      "version": 1,
+      "first_seen": "2026-12-16T13:15:46+09:00",
+      "last_changed": "2026-12-16T13:15:46+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261215/71a91e73-9e57-4aeb-9023-69108ad387e4/bnrmm20261216WinterFes770x280event.png",
+      "threads": {
+        "1579388627765694544": "1582612595494617290"
+      }
+    },
+    "event:3605678": {
+      "title": "[冬祭り]毎日チェックイン",
+      "tag": "実施中",
+      "date": "2026-12-16",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3605678",
+      "version": 1,
+      "first_seen": "2026-12-16T13:15:46+09:00",
+      "last_changed": "2026-12-16T13:15:46+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261215/17db1b92-0ba7-4624-bc90-b33cebe395b3/bnrmm20261216DailyCheckin770x280event.png",
+      "threads": {
+        "1579388627765694544": "1582612600967925954"
+      }
+    },
+    "event:3605679": {
+      "title": "[冬祭り]冬祭りスノー商店",
+      "tag": "実施中",
+      "date": "2026-12-16",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3605679",
+      "version": 1,
+      "first_seen": "2026-12-16T13:15:46+09:00",
+      "last_changed": "2026-12-16T13:15:46+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261215/4d436c93-eed7-4d10-a172-3040c04155f8/bnrmm20261216SnowShop770x280event.png",
+      "threads": {
+        "1579388627765694544": "1582612605464477850"
+      }
+    },
     "notice:3559212": {
       "title": "端末登録のご案内",
       "tag": "お知らせ",
@@ -550,13 +602,13 @@
       }
     },
     "notice:3605078": {
-      "title": "12月16日(水)メンテナンスのお知らせ",
+      "title": "12月16日(水)メンテナンスのお知らせ(12月16日13:00更新)",
       "tag": "メンテナンス情報",
       "date": "2026-12-15",
       "url": "https://mabinogimobile.nexon.co.jp/news/notice/3605078",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-15T16:15:31+09:00",
-      "last_changed": "2026-12-15T16:15:31+09:00",
+      "last_changed": "2026-12-16T13:15:46+09:00",
       "threads": {
         "1579388627765694544": "1582295438155976715"
       }
@@ -745,6 +797,30 @@
       "last_changed": "2026-12-09T11:01:33+09:00",
       "threads": {
         "1579388627765694544": "1580042136458629193"
+      }
+    },
+    "update:3605680": {
+      "title": "12月16日(水)ファッションラッキーボックス！",
+      "tag": "ショップ",
+      "date": "2026-12-16",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3605680",
+      "version": 1,
+      "first_seen": "2026-12-16T13:15:46+09:00",
+      "last_changed": "2026-12-16T13:15:46+09:00",
+      "threads": {
+        "1579388627765694544": "1582612609574637784"
+      }
+    },
+    "update:3605681": {
+      "title": "12月16日(水)アップデートのお知らせ",
+      "tag": "アップデート",
+      "date": "2026-12-16",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3605681",
+      "version": 1,
+      "first_seen": "2026-12-16T13:15:46+09:00",
+      "last_changed": "2026-12-16T13:15:46+09:00",
+      "threads": {
+        "1579388627765694544": "1582612613668278434"
       }
     }
   },
