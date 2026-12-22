@@ -376,6 +376,45 @@
         "1579388627765694544": "1582612605464477850"
       }
     },
+    "event:3610266": {
+      "title": "挑戦！アビスとレイド",
+      "tag": "実施中",
+      "date": "2026-12-23",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3610266",
+      "version": 1,
+      "first_seen": "2026-12-23T06:01:20+09:00",
+      "last_changed": "2026-12-23T06:01:20+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261222/c338d9ac-2467-4756-ad85-212e1a6ab9b8/bnrmm20261223AbyssRaid770x280event.png",
+      "threads": {
+        "1579388627765694544": "1585039975970242693"
+      }
+    },
+    "event:3610267": {
+      "title": "ハチャメチャ雪合戦！",
+      "tag": "実施中",
+      "date": "2026-12-23",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3610267",
+      "version": 1,
+      "first_seen": "2026-12-23T06:01:20+09:00",
+      "last_changed": "2026-12-23T06:01:20+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261222/d6fbf4a9-acfe-42e3-9d16-7f4fda7bb36c/bnrmm20261223SnowballFight770x280event.png",
+      "threads": {
+        "1579388627765694544": "1585039979464097793"
+      }
+    },
+    "event:3610268": {
+      "title": "甘～い冬祭りケーキ！",
+      "tag": "実施中",
+      "date": "2026-12-23",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3610268",
+      "version": 1,
+      "first_seen": "2026-12-23T06:01:20+09:00",
+      "last_changed": "2026-12-23T06:01:20+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261222/a9903ebf-e0a6-4caf-989f-0bde7a64cfb7/bnrmm20261223SweetCake770x280event.png",
+      "threads": {
+        "1579388627765694544": "1585039983738228738"
+      }
+    },
     "notice:3559212": {
       "title": "端末登録のご案内",
       "tag": "お知らせ",
@@ -846,6 +885,18 @@
       "threads": {
         "1579388627765694544": "1582612613668278434"
       }
+    },
+    "update:3610264": {
+      "title": "12月23日(水)冒険者パスのご案内",
+      "tag": "ショップ",
+      "date": "2026-12-23",
+      "url": "https://mabinogimobile.nexon.co.jp/news/update/3610264",
+      "version": 1,
+      "first_seen": "2026-12-23T06:01:20+09:00",
+      "last_changed": "2026-12-23T06:01:20+09:00",
+      "threads": {
+        "1579388627765694544": "1585039990096789645"
+      }
     }
   },
   "known_issues": {
@@ -1312,6 +1363,19 @@
       "version": 1,
       "first_seen": "2026-12-07T10:13:43+09:00",
       "last_changed": "2026-12-07T10:13:43+09:00"
+    },
+    "dd9c7246e7b10869": {
+      "tag": "コミュニティとギルド",
+      "report": "特定のファッションを着用した状態で凍結するとエラーが表示される問題",
+      "status": "対応中",
+      "updated": "",
+      "state_hash": "60df33bd42d69a4e",
+      "version": 1,
+      "first_seen": "2026-12-23T06:01:20+09:00",
+      "last_changed": "2026-12-23T06:01:20+09:00",
+      "threads": {
+        "1579388627765694544": "1585039991598485526"
+      }
     },
     "de24b7c2b4ce9708": {
       "tag": "ファッション",

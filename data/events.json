@@ -1,49 +1,5 @@
 [
   {
-    "key": "update:3586836",
-    "category": "update",
-    "article_id": "3586836",
-    "title": "11月25日(水)冒険者パスのご案内",
-    "url": "https://mabinogimobile.nexon.co.jp/news/update/3586836",
-    "start": "2026-11-25T00:00:00+09:00",
-    "end": "2026-12-23T05:59:00+09:00",
-    "summary": null,
-    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261124/ad21eef8-8b5c-4d0f-932b-c3f5f7b594a8/bnrmm20261125premiumticket900x675news.png"
-  },
-  {
-    "key": "event:3592493",
-    "category": "event",
-    "article_id": "3592493",
-    "title": "作って、集めて、飾ろう！",
-    "url": "https://mabinogimobile.nexon.co.jp/news/event/3592493",
-    "start": "2026-12-02T06:00:00+09:00",
-    "end": "2026-12-23T05:59:00+09:00",
-    "summary": null,
-    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261130/05acf98a-e054-4417-b392-824b37ee69fd/bnrmm20261202MakeCollectDisplay770x280event.png"
-  },
-  {
-    "key": "event:3599031",
-    "category": "event",
-    "article_id": "3599031",
-    "title": "情熱のエリン冒険ミッション！",
-    "url": "https://mabinogimobile.nexon.co.jp/news/event/3599031",
-    "start": "2026-12-09T00:00:00+09:00",
-    "end": "2026-12-23T05:59:00+09:00",
-    "summary": null,
-    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261208/6513f8b6-2e0d-4f38-baa8-5f8c093d1835/bnrmm20261209ErinMissiof770x280event.png"
-  },
-  {
-    "key": "event:3599034",
-    "category": "event",
-    "article_id": "3599034",
-    "title": "ネコ商人の特別販売だニャン！",
-    "url": "https://mabinogimobile.nexon.co.jp/news/event/3599034",
-    "start": "2026-12-09T00:00:00+09:00",
-    "end": "2026-12-23T05:59:00+09:00",
-    "summary": null,
-    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261208/4d7c0c28-dfd4-4be9-996a-88c286bbf57b/bnrmm20261209SpecialSale770x280event.png"
-  },
-  {
     "key": "event:3605676",
     "category": "event",
     "article_id": "3605676",
