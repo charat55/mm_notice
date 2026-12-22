@@ -77,6 +77,28 @@
     "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261215/44aa6228-6ad2-431d-b917-a10414f761d7/bnrmm20261216periodicupdate900x675news.png"
   },
   {
+    "key": "event:3610267",
+    "category": "event",
+    "article_id": "3610267",
+    "title": "ハチャメチャ雪合戦！",
+    "url": "https://mabinogimobile.nexon.co.jp/news/event/3610267",
+    "start": "2026-12-23T06:00:00+09:00",
+    "end": "2027-01-06T05:59:00+09:00",
+    "summary": null,
+    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261222/d6fbf4a9-acfe-42e3-9d16-7f4fda7bb36c/bnrmm20261223SnowballFight770x280event.png"
+  },
+  {
+    "key": "event:3610268",
+    "category": "event",
+    "article_id": "3610268",
+    "title": "甘～い冬祭りケーキ！",
+    "url": "https://mabinogimobile.nexon.co.jp/news/event/3610268",
+    "start": "2026-12-23T06:00:00+09:00",
+    "end": "2027-01-06T05:59:00+09:00",
+    "summary": null,
+    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261222/a9903ebf-e0a6-4caf-989f-0bde7a64cfb7/bnrmm20261223SweetCake770x280event.png"
+  },
+  {
     "key": "event:3595859",
     "category": "event",
     "article_id": "3595859",
@@ -99,6 +121,17 @@
     "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261215/94035f3b-f49b-4c53-9f24-399fc6dea6f0/bnrmm20261216LuckyBox900x400news.png"
   },
   {
+    "key": "event:3610266",
+    "category": "event",
+    "article_id": "3610266",
+    "title": "挑戦！アビスとレイド",
+    "url": "https://mabinogimobile.nexon.co.jp/news/event/3610266",
+    "start": "2026-12-23T06:00:00+09:00",
+    "end": "2027-01-13T05:59:00+09:00",
+    "summary": null,
+    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261222/c338d9ac-2467-4756-ad85-212e1a6ab9b8/bnrmm20261223AbyssRaid770x280event.png"
+  },
+  {
     "key": "event:3592461",
     "category": "event",
     "article_id": "3592461",
@@ -108,6 +141,17 @@
     "end": "2027-01-20T05:59:00+09:00",
     "summary": null,
     "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261130/1caa9aa6-654c-439b-839d-7c7aa5cbf620/770x280.png"
+  },
+  {
+    "key": "update:3610264",
+    "category": "update",
+    "article_id": "3610264",
+    "title": "12月23日(水)冒険者パスのご案内",
+    "url": "https://mabinogimobile.nexon.co.jp/news/update/3610264",
+    "start": "2026-12-23T06:00:00+09:00",
+    "end": "2027-01-20T05:59:00+09:00",
+    "summary": null,
+    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261222/7d7ef7dd-9c96-4d8b-baa4-9b00d89d2b04/bnrmm20261223premiumticket900x675news.png"
   },
   {
     "key": "update:3586833",
