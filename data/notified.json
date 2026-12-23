@@ -418,6 +418,19 @@
         "1579388627765694544": "1585039983738228738"
       }
     },
+    "event:3610346": {
+      "title": "冬祭りオンタイム",
+      "tag": "実施中",
+      "date": "2026-12-24",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3610346",
+      "version": 1,
+      "first_seen": "2026-12-24T00:15:35+09:00",
+      "last_changed": "2026-12-24T00:15:35+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261222/b3dfd420-5039-4b9c-bfe7-1e23a58bff50/bnrmm20261224OnTime770x280event.png",
+      "threads": {
+        "1579388627765694544": "1585315351829159980"
+      }
+    },
     "notice:3559212": {
       "title": "端末登録のご案内",
       "tag": "お知らせ",
