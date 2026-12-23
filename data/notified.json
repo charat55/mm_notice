@@ -280,13 +280,16 @@
     },
     "event:3592493": {
       "title": "作って、集めて、飾ろう！",
-      "tag": "実施中",
+      "tag": "終了",
       "date": "2026-12-02",
       "url": "https://mabinogimobile.nexon.co.jp/news/event/3592493",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-07T10:13:43+09:00",
-      "last_changed": "2026-12-07T10:13:43+09:00",
-      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261130/05acf98a-e054-4417-b392-824b37ee69fd/bnrmm20261202MakeCollectDisplay770x280event.png"
+      "last_changed": "2026-12-23T11:16:19+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261130/05acf98a-e054-4417-b392-824b37ee69fd/bnrmm20261202MakeCollectDisplay770x280event.png",
+      "threads": {
+        "1579388627765694544": "1585119242586558535"
+      }
     },
     "event:3595859": {
       "title": "幻影の囁き",
@@ -300,12 +303,12 @@
     },
     "event:3599031": {
       "title": "情熱のエリン冒険ミッション！",
-      "tag": "実施中",
+      "tag": "終了",
       "date": "2026-12-09",
       "url": "https://mabinogimobile.nexon.co.jp/news/event/3599031",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-09T11:01:33+09:00",
-      "last_changed": "2026-12-09T11:01:33+09:00",
+      "last_changed": "2026-12-23T11:16:19+09:00",
       "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261208/6513f8b6-2e0d-4f38-baa8-5f8c093d1835/bnrmm20261209ErinMissiof770x280event.png",
       "threads": {
         "1579388627765694544": "1580042115059023939"
@@ -313,12 +316,12 @@
     },
     "event:3599034": {
       "title": "ネコ商人の特別販売だニャン！",
-      "tag": "実施中",
+      "tag": "終了",
       "date": "2026-12-09",
       "url": "https://mabinogimobile.nexon.co.jp/news/event/3599034",
-      "version": 1,
+      "version": 2,
       "first_seen": "2026-12-09T11:01:33+09:00",
-      "last_changed": "2026-12-09T11:01:33+09:00",
+      "last_changed": "2026-12-23T11:16:19+09:00",
       "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261208/4d7c0c28-dfd4-4be9-996a-88c286bbf57b/bnrmm20261209SpecialSale770x280event.png",
       "threads": {
         "1579388627765694544": "1580042119559643250"
