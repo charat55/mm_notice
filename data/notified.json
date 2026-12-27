@@ -431,6 +431,32 @@
         "1579388627765694544": "1585315351829159980"
       }
     },
+    "event:3611694": {
+      "title": "[新春]集めよ！モフモフ紅羊",
+      "tag": "実施中",
+      "date": "2026-12-28",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3611694",
+      "version": 1,
+      "first_seen": "2026-12-28T06:01:07+09:00",
+      "last_changed": "2026-12-28T06:01:07+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261224/aeefa27c-2d4a-4dd4-8731-89ace0074ec6/bnrmm20261228Mofumofu770x280event.png",
+      "threads": {
+        "1579388627765694544": "1586851860126367826"
+      }
+    },
+    "event:3611695": {
+      "title": "[新春]紅羊新年イベントクエスト",
+      "tag": "実施中",
+      "date": "2026-12-28",
+      "url": "https://mabinogimobile.nexon.co.jp/news/event/3611695",
+      "version": 1,
+      "first_seen": "2026-12-28T06:01:07+09:00",
+      "last_changed": "2026-12-28T06:01:07+09:00",
+      "thumbnail": "https://dszw1qtcnsa5e.cloudfront.net/community/20261224/35eedc0c-fbef-4b35-b51d-a53b9d83e82e/bnrmm20261228NewyearEvent770x280event.png",
+      "threads": {
+        "1579388627765694544": "1586851864081862709"
+      }
+    },
     "notice:3559212": {
       "title": "端末登録のご案内",
       "tag": "お知らせ",
