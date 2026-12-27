@@ -154,6 +154,39 @@
     "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261222/c338d9ac-2467-4756-ad85-212e1a6ab9b8/bnrmm20261223AbyssRaid770x280event.png"
   },
   {
+    "key": "event:3611694",
+    "category": "event",
+    "article_id": "3611694",
+    "title": "[新春]集めよ！モフモフ紅羊",
+    "url": "https://mabinogimobile.nexon.co.jp/news/event/3611694",
+    "start": "2026-12-28T06:00:00+09:00",
+    "end": "2027-01-13T05:59:00+09:00",
+    "summary": null,
+    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261224/aeefa27c-2d4a-4dd4-8731-89ace0074ec6/bnrmm20261228Mofumofu770x280event.png"
+  },
+  {
+    "key": "event:3611695",
+    "category": "event",
+    "article_id": "3611695",
+    "title": "[新春]紅羊新年イベントクエスト",
+    "url": "https://mabinogimobile.nexon.co.jp/news/event/3611695",
+    "start": "2026-12-28T06:00:00+09:00",
+    "end": "2027-01-13T05:59:00+09:00",
+    "summary": null,
+    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261224/35eedc0c-fbef-4b35-b51d-a53b9d83e82e/bnrmm20261228NewyearEvent770x280event.png"
+  },
+  {
+    "key": "notice:3611710",
+    "category": "notice",
+    "article_id": "3611710",
+    "title": "エリン新春イベントのご案内",
+    "url": "https://mabinogimobile.nexon.co.jp/news/notice/3611710",
+    "start": "2026-12-28T06:00:00+09:00",
+    "end": "2027-01-13T05:59:00+09:00",
+    "summary": null,
+    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261224/a4ede041-0f21-4bc2-af97-7a063c5ed1ef/bnrmm20261230NewyearNotice900x675news.png"
+  },
+  {
     "key": "event:3592461",
     "category": "event",
     "article_id": "3592461",
