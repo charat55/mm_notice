@@ -1,49 +1,5 @@
 [
   {
-    "key": "event:3605676",
-    "category": "event",
-    "article_id": "3605676",
-    "title": "[冬祭り]冬の妖精…じゃない",
-    "url": "https://mabinogimobile.nexon.co.jp/news/event/3605676",
-    "start": "2026-12-16T00:00:00+09:00",
-    "end": "2026-12-30T05:59:00+09:00",
-    "summary": null,
-    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261215/c0505c38-2aa1-43b6-8281-98f0a834d051/bnrmm20261216NotFairy770x280event.png"
-  },
-  {
-    "key": "event:3605677",
-    "category": "event",
-    "article_id": "3605677",
-    "title": "[冬祭り]ミッションイベント",
-    "url": "https://mabinogimobile.nexon.co.jp/news/event/3605677",
-    "start": "2026-12-16T00:00:00+09:00",
-    "end": "2026-12-30T05:59:00+09:00",
-    "summary": null,
-    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261215/71a91e73-9e57-4aeb-9023-69108ad387e4/bnrmm20261216WinterFes770x280event.png"
-  },
-  {
-    "key": "event:3605678",
-    "category": "event",
-    "article_id": "3605678",
-    "title": "[冬祭り]毎日チェックイン",
-    "url": "https://mabinogimobile.nexon.co.jp/news/event/3605678",
-    "start": "2026-12-16T00:00:00+09:00",
-    "end": "2026-12-30T05:59:00+09:00",
-    "summary": null,
-    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261215/17db1b92-0ba7-4624-bc90-b33cebe395b3/bnrmm20261216DailyCheckin770x280event.png"
-  },
-  {
-    "key": "event:3605679",
-    "category": "event",
-    "article_id": "3605679",
-    "title": "[冬祭り]冬祭りスノー商店",
-    "url": "https://mabinogimobile.nexon.co.jp/news/event/3605679",
-    "start": "2026-12-16T00:00:00+09:00",
-    "end": "2026-12-30T05:59:00+09:00",
-    "summary": null,
-    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261215/4d436c93-eed7-4d10-a172-3040c04155f8/bnrmm20261216SnowShop770x280event.png"
-  },
-  {
     "key": "notice:3559220",
     "category": "notice",
     "article_id": "3559220",
@@ -185,6 +141,39 @@
     "end": "2027-01-13T05:59:00+09:00",
     "summary": null,
     "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261224/a4ede041-0f21-4bc2-af97-7a063c5ed1ef/bnrmm20261230NewyearNotice900x675news.png"
+  },
+  {
+    "key": "event:3611705",
+    "category": "event",
+    "article_id": "3611705",
+    "title": "[新春]フォーチュンクッキーで運試し！",
+    "url": "https://mabinogimobile.nexon.co.jp/news/event/3611705",
+    "start": "2026-12-30T06:00:00+09:00",
+    "end": "2027-01-13T05:59:00+09:00",
+    "summary": null,
+    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261224/966a47f2-f007-4f25-865b-3087cdeada01/bnrmm20261230FortuneCookie770x280event.png"
+  },
+  {
+    "key": "event:3611706",
+    "category": "event",
+    "article_id": "3611706",
+    "title": "[新春]モフモフ紅羊コレクション",
+    "url": "https://mabinogimobile.nexon.co.jp/news/event/3611706",
+    "start": "2026-12-30T06:00:00+09:00",
+    "end": "2027-01-13T05:59:00+09:00",
+    "summary": null,
+    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261224/41afc9b0-a8be-4d3a-8ea9-d23844063f3a/bnrmm20261230MofuCollectiof770x280event.png"
+  },
+  {
+    "key": "event:3611707",
+    "category": "event",
+    "article_id": "3611707",
+    "title": "[新春]紅羊と過ごすお正月",
+    "url": "https://mabinogimobile.nexon.co.jp/news/event/3611707",
+    "start": "2026-12-30T06:00:00+09:00",
+    "end": "2027-01-13T05:59:00+09:00",
+    "summary": null,
+    "image_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261224/7d1d1eef-1567-423f-a9e6-fb4a66ff36b4/bnrmm20261230Newyear770x280event.png"
   },
   {
     "key": "event:3592461",
